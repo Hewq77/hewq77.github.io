@@ -12,9 +12,18 @@ document.addEventListener('DOMContentLoaded', function() {
             String(d.getDate()).padStart(2, '0');
     }
 
-    setupMobileMenu();
-    setupSmoothScroll();
     setupNavHighlight();
+    const copyBio = document.getElementById('copy-bio');
+    copyBio?.addEventListener('click', async () => {
+        const paragraphs = document.querySelectorAll('.biography p');
+        try {
+            await navigator.clipboard.writeText(Array.from(paragraphs, p => p.innerText).join('\n\n'));
+            copyBio.dataset.status = '简介已复制';
+        } catch {
+            copyBio.dataset.status = '复制失败，请手动选择简介';
+        }
+        setTimeout(() => delete copyBio.dataset.status, 2000);
+    });
     makeAllLinksOpenInNewTab();
     setupLinkObserver();
     initThemeToggle();
@@ -27,17 +36,31 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ==================== Theme Toggle ====================
 function initThemeToggle() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-        document.body.classList.add('dark-mode');
+    const toggleBtns = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
+    let savedTheme = document.documentElement.dataset.theme || 'light';
+    try {
+        savedTheme = localStorage.getItem('theme') || savedTheme;
+    } catch (e) {}
+
+    function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        toggleBtns.forEach(btn => {
+            const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('aria-pressed', String(isDark));
+            btn.title = label;
+        });
     }
 
-    const toggleBtns = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
+    applyTheme(savedTheme);
     toggleBtns.forEach(btn => {
         btn.addEventListener('click', function() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(theme);
+            try {
+                localStorage.setItem('theme', theme);
+            } catch (e) {}
         });
     });
 }
@@ -58,7 +81,7 @@ function loadScholarStats() {
     });
 
     const storedStats = getStoredScholarStats(scholarId);
-    if (storedStats) {
+    if (storedStats && Date.parse(storedStats.updated) > Date.parse(fallbackUpdated)) {
         hasDisplayedValue = renderScholarCitations(citationsEl, storedStats, {
             updated: storedStats.updated,
             source: storedStats.source || 'Cached Google Scholar'
@@ -72,7 +95,8 @@ function loadScholarStats() {
 
     fetchLocalScholarStats()
         .then(stats => {
-            if (stats && stats.scholarId === scholarId) {
+            if (stats && stats.scholarId === scholarId &&
+                !(storedStats && Date.parse(storedStats.updated) > Date.parse(stats.updated))) {
                 hasDisplayedValue = renderScholarCitations(citationsEl, stats, {
                     updated: stats.updated,
                     source: stats.source || 'Cached Google Scholar'
@@ -313,80 +337,58 @@ function showScholarError(citationsEl) {
     }
 }
 
-function setupMobileMenu() {
-    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if (!mobileMenuBtn || !mobileMenu) {
-        return;
-    }
-
-    mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-    });
-
-    mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-        });
-    });
-}
-
-function setupSmoothScroll() {
-    const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(event) {
-            const href = this.getAttribute('href');
-            if (!href || !href.startsWith('#')) {
-                return;
-            }
-
-            const target = document.querySelector(href);
-            if (!target) {
-                return;
-            }
-
-            event.preventDefault();
-            const nav = document.querySelector('.top-nav');
-            const navHeight = nav ? nav.offsetHeight : 0;
-            const top = target.offsetTop - navHeight - 20;
-
-            window.scrollTo({
-                top,
-                behavior: 'smooth'
-            });
-        });
-    });
-}
-
 function setupNavHighlight() {
-    const navLinks = document.querySelectorAll('.nav-links a');
-    const sections = document.querySelectorAll('section[id]');
-    const nav = document.querySelector('.top-nav');
+    const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const sections = links
+        .map(link => document.getElementById(link.getAttribute('href').slice(1)))
+        .filter(Boolean);
+    const backToTop = document.querySelector('.back-to-top');
+    const header = document.querySelector('.glass-header');
 
-    if (!navLinks.length || !sections.length || !nav) {
-        return;
+    const indicator = document.querySelector('.glass-nav-indicator');
+    const progress = document.querySelector('.reading-progress');
+    function update() {
+        let current = sections[0];
+        sections.forEach(section => {
+            if (section.getBoundingClientRect().top <= 140) current = section;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            // On tall screens the last two anchors can share the same scroll position.
+            const target = sections.find(section => '#' + section.id === location.hash);
+            current = target && target.getBoundingClientRect().top >= 100 ? target : sections[sections.length - 1];
+        }
+        links.forEach(link => {
+            const active = Boolean(current) && link.getAttribute('href') === '#' + current.id;
+            link.classList.toggle('active', active);
+            if (active) {
+                link.setAttribute('aria-current', 'location');
+                indicator.style.width = link.offsetWidth + 'px';
+                indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+        if (progress) {
+            const max = document.documentElement.scrollHeight - innerHeight;
+            progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+        }
+        header?.classList.toggle('scrolled', window.scrollY > 20);
+        if (backToTop) backToTop.classList.toggle('is-visible', window.scrollY > 500);
     }
 
+    let scheduled = false;
     window.addEventListener('scroll', () => {
-        let current = '';
-        const navHeight = nav.offsetHeight;
-
-        sections.forEach(section => {
-            if (window.pageYOffset >= section.offsetTop - navHeight - 100) {
-                current = section.getAttribute('id');
-            }
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+            update();
+            scheduled = false;
         });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            const target = (link.getAttribute('href') || '').replace('#', '');
-            if (target === current || (current === 'homepage' && target === 'about')) {
-                link.classList.add('active');
-            }
-        });
-    });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('hashchange', update);
+    document.fonts.ready.then(update);
+    update();
 }
 
 function loadNews() {
@@ -424,7 +426,7 @@ function loadHonors() {
         .then(handleJsonResponse)
         .then(items => {
             if (homeContainer) {
-                renderHonorsItems(items.slice(0, 8), homeContainer);
+                renderHonorsItems(items.slice(0, 3), homeContainer);
             }
             if (allContainer) {
                 renderHonorsItems(items, allContainer);
@@ -447,9 +449,32 @@ function loadPublications() {
         .then(handleJsonResponse)
         .then(publications => {
             if (featuredContainer) {
-                const featured = publications
-                    .sort(compareFeaturedPublications);
-                renderFeaturedPublications(featuredContainer, featured);
+                const buttons = document.querySelectorAll('[data-publication-filter]');
+                const all = publications.filter(pub => pub.showOnHomepage !== false);
+                const groups = {
+                    selected: all.slice().sort(compareFeaturedPublications).slice(0, 6),
+                    all,
+                    'first-author': all.filter(pub => pub.isFirstAuthor)
+                };
+                const count = document.getElementById('publication-count');
+                count.textContent = all.length;
+                count.parentElement.hidden = false;
+                const render = filter => {
+                    renderFeaturedPublications(featuredContainer, groups[filter]);
+                    buttons.forEach(button => {
+                        button.classList.toggle('active', button.dataset.publicationFilter === filter);
+                        button.setAttribute('aria-pressed', String(button.dataset.publicationFilter === filter));
+                    });
+                };
+                buttons.forEach(button => {
+                    const total = document.createElement('span');
+                    total.className = 'tag-count';
+                    total.setAttribute('aria-hidden', 'true');
+                    total.textContent = groups[button.dataset.publicationFilter].length;
+                    button.append(total);
+                    button.addEventListener('click', () => render(button.dataset.publicationFilter));
+                });
+                render('selected');
             }
 
             if (allContainer) {
@@ -462,6 +487,10 @@ function loadPublications() {
             if (container) {
                 container.innerHTML = '<p>Failed to load publications.</p>';
             }
+        })
+        .finally(() => {
+            const container = featuredContainer || allContainer;
+            if (container) container.setAttribute('aria-busy', 'false');
         });
 }
 
@@ -473,37 +502,10 @@ function renderFeaturedPublications(container, publications) {
         return;
     }
 
-    const grouped = new Map();
-
-    publications
-        .slice()
-        .sort(compareAllPublications)
-        .forEach(pub => {
-            const yearLabel = getYearLabel(pub);
-            if (!grouped.has(yearLabel)) {
-                grouped.set(yearLabel, []);
-            }
-            grouped.get(yearLabel).push(pub);
-        });
-
-    Array.from(grouped.entries()).forEach(([year, items]) => {
-        const group = document.createElement('div');
-        group.className = 'pub-year-group';
-
-        const header = document.createElement('h3');
-        header.className = 'pub-year-header';
-        header.textContent = year;
-        group.appendChild(header);
-
-        const list = document.createElement('ul');
-        list.className = 'pub-list-ul';
-        items.forEach(pub => {
-            list.appendChild(createPublicationItem(pub));
-        });
-
-        group.appendChild(list);
-        container.appendChild(group);
-    });
+    const list = document.createElement('ul');
+    list.className = 'pub-list-ul';
+    publications.slice().sort(compareAllPublications).forEach(pub => list.append(createPublicationItem(pub)));
+    container.append(list);
 }
 
 function renderAllPublicationsPage(container, publications) {
@@ -581,9 +583,15 @@ function createPublicationItem(pub) {
     const line1 = document.createElement('div');
     line1.className = 'pub-line-1';
 
-    const title = document.createElement('span');
+    const paperLink = (pub.tags || []).find(tag => tag.text === 'Paper' && hasUsableLink(tag.link));
+    const title = document.createElement(paperLink ? 'a' : 'span');
     title.className = 'pub-title-text';
     title.textContent = pub.displayTitle || pub.title || 'Untitled Publication';
+    if (paperLink) {
+        title.href = normalizeAssetPath(paperLink.link);
+        title.target = '_blank';
+        title.rel = 'noopener noreferrer';
+    }
     line1.appendChild(title);
     content.appendChild(line1);
 
@@ -595,45 +603,41 @@ function createPublicationItem(pub) {
     const line3 = document.createElement('div');
     line3.className = 'pub-line-3';
 
-    const venueFullName = getVenueFullName(pub.venue, pub.year);
-    const venueShortName = getVenueShortName(pub.venue, pub.year);
-    const venueText = venueFullName || pub.venue || 'Preprint';
-
-    const venueNameSpan = document.createElement('span');
-    const displayYear = pub.venueYear || pub.year || '';
-    venueNameSpan.textContent = venueText + (displayYear ? ', ' + displayYear : '');
-    line3.appendChild(venueNameSpan);
-
-    if (pub.venueNote) {
-        const noteSpan = document.createElement('span');
-        noteSpan.className = 'pub-venue-note';
-        noteSpan.textContent = pub.venueNote;
-        line3.appendChild(noteSpan);
+    const venue = document.createElement('span');
+    venue.className = 'pub-venue';
+    venue.title = getVenueFullName(pub.venue);
+    const year = pub.venueYear || pub.year;
+    venue.append(getVenueShortName(pub.venue));
+    if (year) {
+        const yearTag = document.createElement('span');
+        yearTag.className = 'pub-venue-year';
+        yearTag.textContent = year;
+        venue.appendChild(yearTag);
     }
+    line3.appendChild(venue);
 
-    if (shouldShowVenueTag(pub.venue, venueFullName, venueShortName)) {
-        const venueTag = document.createElement('span');
-        venueTag.className = 'pub-venue-tag pub-venue-inline-tag';
-        venueTag.textContent = venueShortName;
-
-        const lowerVenue = venueShortName.toLowerCase();
-        if (lowerVenue.includes('under review') || lowerVenue.includes('preprint') || lowerVenue.includes('arxiv')) {
-            venueTag.classList.add('tag-under-review');
-        } else {
-            venueTag.classList.add('tag-conference');
+    const highlight = getHighlightBadge(pub.highlight);
+    const note = pub.venueNote || highlight;
+    if (note) {
+        const detail = document.createElement('span');
+        detail.className = 'pub-venue-note';
+        detail.textContent = note.replace(/^\((.*)\)$/, '$1').replace(', IF=', ' · IF ');
+        line3.appendChild(detail);
+    }
+    if (Number.isInteger(pub.citations)) {
+        const citation = document.createElement(pub.scholarCites ? 'a' : 'span');
+        citation.className = 'pub-citations';
+        const count = document.createElement('strong');
+        count.textContent = pub.citations;
+        citation.append('Cited by ', count);
+        citation.title = 'Google Scholar, 2026-12-13';
+        if (pub.scholarCites) {
+            citation.href = 'https://scholar.google.com/scholar?cites=' + pub.scholarCites;
+            citation.target = '_blank';
+            citation.rel = 'noopener noreferrer';
         }
-
-        line3.appendChild(venueTag);
+        line3.appendChild(citation);
     }
-
-    const badgeText = getHighlightBadge(pub.highlight);
-    if (badgeText) {
-        const badge = document.createElement('span');
-        badge.className = 'pub-badge-highlight';
-        badge.textContent = badgeText;
-        line3.appendChild(badge);
-    }
-
     content.appendChild(line3);
 
     if (pub.tags && Array.isArray(pub.tags)) {
@@ -641,12 +645,15 @@ function createPublicationItem(pub) {
         line4.className = 'pub-line-4';
 
         pub.tags.forEach(tag => {
-            const label = tag.text === 'Paper' ? 'PDF' : (tag.text || 'Link');
+            const label = tag.text || 'Link';
             const usableLink = hasUsableLink(tag.link);
 
             const button = document.createElement(usableLink ? 'a' : 'span');
             button.className = 'pub-link-btn';
-            button.textContent = label;
+            const icon = document.createElement('i');
+            icon.className = label === 'Code' ? 'fab fa-github' : 'fas fa-file-lines';
+            icon.setAttribute('aria-hidden', 'true');
+            button.append(icon, document.createTextNode(label));
 
             if (usableLink) {
                 button.href = normalizeAssetPath(tag.link);
@@ -668,19 +675,35 @@ function createPublicationItem(pub) {
     item.appendChild(content);
 
     if (pub.thumbnail) {
-        const thumbBox = document.createElement('div');
-        thumbBox.className = 'pub-thumbnail-box';
+        const thumbBox = document.createElement('button');
+        thumbBox.type = 'button';
+        thumbBox.className = 'pub-thumbnail-box zoom-figure';
+        thumbBox.setAttribute('aria-label', 'Enlarge figure: ' + pub.title);
+        thumbBox.setAttribute('aria-haspopup', 'dialog');
+        const zoom = document.createElement('span');
+        zoom.innerHTML = '<i class="fas fa-expand" aria-hidden="true"></i>';
+        thumbBox.append(zoom);
+        thumbBox.addEventListener('click', () => {
+            const dialog = document.createElement('dialog');
+            dialog.id = 'figure-view';
+            dialog.setAttribute('aria-label', pub.title);
+            const close = document.createElement('button');
+            close.setAttribute('aria-label', 'Close figure');
+            close.textContent = '×';
+            dialog.append(thumbImg.cloneNode(), close);
+            document.body.append(dialog);
+            close.onclick = () => dialog.close();
+            dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+            dialog.onclose = () => dialog.remove();
+            dialog.showModal();
+        });
 
         const thumbImg = document.createElement('img');
-        const preferredThumbnail = getPreferredThumbnail(pub.thumbnail);
-        thumbImg.src = preferredThumbnail.primary;
+        thumbImg.src = normalizeAssetPath(pub.thumbnail);
         thumbImg.alt = `${pub.title || 'Publication'} preview`;
         thumbImg.loading = 'lazy';
         thumbImg.onerror = function() {
-            if (this.src !== preferredThumbnail.fallback) {
-                this.onerror = null;
-                this.src = preferredThumbnail.fallback;
-            }
+            thumbBox.remove();
         };
 
         thumbBox.appendChild(thumbImg);
@@ -694,8 +717,8 @@ function renderNewsItems(newsData, container) {
     container.innerHTML = '';
 
     newsData.forEach(newsItem => {
-        const newsElement = document.createElement('div');
-        newsElement.className = 'news-item';
+        const newsElement = document.createElement(container.tagName === 'UL' ? 'li' : 'div');
+        newsElement.className = 'news-item news-entry';
 
         const dateElement = document.createElement('span');
         dateElement.className = 'news-date';
@@ -704,9 +727,7 @@ function renderNewsItems(newsData, container) {
         const contentElement = document.createElement('div');
         contentElement.className = 'news-content';
 
-        const textSpan = document.createElement('span');
-        textSpan.innerHTML = '🎉 ' + (newsItem.content || '');
-        contentElement.appendChild(textSpan);
+        contentElement.innerHTML = newsItem.content || '';
 
         if (Array.isArray(newsItem.links)) {
             newsItem.links.forEach(link => {
@@ -746,6 +767,14 @@ function renderHonorsItems(honorsData, container) {
 
         const titleElement = document.createElement('h3');
         titleElement.textContent = honorItem.title || '';
+        if (honorItem.title?.startsWith('Champion,')) {
+            const medal = document.createElement('i');
+            medal.className = 'fas fa-medal';
+            medal.setAttribute('aria-hidden', 'true');
+            titleElement.prepend(medal);
+        } else if (honorItem.title?.includes('Huawei Cup')) {
+            titleElement.classList.add('huawei-cup');
+        }
         contentElement.appendChild(titleElement);
 
         const descElement = document.createElement('p');
@@ -753,6 +782,13 @@ function renderHonorsItems(honorsData, container) {
             descElement.innerHTML = honorItem.description;
         } else {
             descElement.textContent = honorItem.org || '';
+            const isHnist = honorItem.org === 'Hunan Institute of Science and Technology';
+            if (isHnist || honorItem.org === 'Shenzhen University') {
+                const crest = document.createElement('span');
+                crest.className = isHnist ? 'hnist-crest' : 'szu-crest';
+                crest.setAttribute('aria-hidden', 'true');
+                descElement.prepend(crest);
+            }
         }
         contentElement.appendChild(descElement);
 
@@ -854,21 +890,8 @@ function getHighlightBadge(highlightText) {
     return '';
 }
 
-function getPreferredThumbnail(thumbnailPath) {
-    const lastSlash = thumbnailPath.lastIndexOf('/');
-    if (lastSlash === -1) {
-        const normalized = normalizeAssetPath(thumbnailPath);
-        return { primary: normalized, fallback: normalized };
-    }
 
-    const directory = thumbnailPath.substring(0, lastSlash);
-    return {
-        primary: normalizeAssetPath(`${directory}/demo.gif`),
-        fallback: normalizeAssetPath(thumbnailPath)
-    };
-}
-
-function getVenueShortName(venueStr, year) {
+function getVenueShortName(venueStr) {
     if (!venueStr) {
         return 'Preprint';
     }
@@ -881,18 +904,11 @@ function getVenueShortName(venueStr, year) {
     }
 
     let s = venueStr.replace(/\d{4}/g, '').trim();
-    let suffix = '';
 
     const conferences = ['NeurIPS', 'ICML', 'CVPR', 'ICCV', 'ECCV', 'ICRA', 'AAAI', 'GLOBECOM', 'INFOCOM', 'MOBICOM', 'WHISPERS', 'ICCPR'];
     for (const conf of conferences) {
         if (s.includes(conf)) {
-            if (year) {
-                const yearStr = String(year);
-                if (yearStr.length === 4) {
-                    suffix = "'" + yearStr.substring(2);
-                }
-            }
-            return conf + suffix + revisionSuffix;
+            return conf + revisionSuffix;
         }
     }
 
@@ -958,25 +974,6 @@ function getVenueFullName(venueStr) {
     if (s.includes('ICCPR')) return 'International Conference on Computing and Pattern Recognition';
 
     return s;
-}
-
-function shouldShowVenueTag(venueStr, fullVenueName, venueShort) {
-    if (!venueShort) {
-        return false;
-    }
-
-    const shortLower = venueShort.toLowerCase().trim();
-    const fullLower = String(fullVenueName || '').toLowerCase().trim();
-
-    if (!fullLower || shortLower === fullLower) {
-        return false;
-    }
-
-    if (venueStr && venueStr.toLowerCase().includes('under review')) {
-        return false;
-    }
-
-    return true;
 }
 
 function getDataPath(fileName) {

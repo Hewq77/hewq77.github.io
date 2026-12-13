@@ -1,27 +1,26 @@
 [
   {
-    "date": "2026-01-13",
-    "content": "One paper titled 'Adaptive Expert Learning for Hyperspectral and Multispectral Image Fusion' was accepted to IEEE Transactions on Geoscience and Remote Sensing (IEEE TGRS)!",
-    "links": []
+    "date": "2026.12",
+    "content": "<strong>PIMoE</strong> accepted by <strong>IEEE TMM</strong>&nbsp;&middot;&nbsp;<strong>First author</strong>"
   },
   {
-    "date": "2025-11-06",
-    "content": "One paper titled 'A New Context-Aware Framework for Defending Against Adversarial Attacks in Hyperspectral Image Classification' was accepted to Remote Sensing!",
-    "links": []
+    "date": "2026.07",
+    "content": "<a href=\"https://ieeexplore.ieee.org/document/11597947/\">TMMSAM2</a> for hyperspectral object tracking&nbsp;&middot; <strong>IEEE TNNLS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
   },
   {
-    "date": "2025-06-01",
-    "content": "Won the 2026 China Scholarship Council (CSC) scholarship for joint doctoral training!",
-    "links": []
+    "date": "2026.06",
+    "content": "<a href=\"https://ieeexplore.ieee.org/document/11589378/\">LGPNet</a> for image fusion&nbsp;&middot; <strong>IEEE TGRS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
   },
   {
-    "date": "2025-01-10",
-    "content": "Won the second prize (Top 3 worldwide) in the 1st Anti-Tampering and Copyright Protection Challenge for AIGC at AAAI 2026!",
-    "links": []
+    "date": "2026.05",
+    "content": "Book chapter on <a href=\"https://doi.org/10.1002/9781394267880.ch14\">Gabor-based hyperspectral image classification</a>&nbsp;&middot; <strong>Wiley</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
   },
   {
-    "date": "2024-01-01",
-    "content": "Started PhD study at Shenzhen University, College of Computer Science and Software Engineering.",
-    "links": []
+    "date": "2026.04",
+    "content": "<a href=\"https://ieeexplore.ieee.org/document/11471838/\">RAMoE</a> for image fusion&nbsp;&middot; <strong>IEEE TGRS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
+  },
+  {
+    "date": "2026.02",
+    "content": "<a href=\"https://ieeexplore.ieee.org/document/11396057/\">DAHNet</a> for hyperspectral object detection&nbsp;&middot; <strong>IEEE TGRS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
   }
 ]

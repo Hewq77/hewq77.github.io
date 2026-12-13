@@ -1,52 +1,62 @@
 [
   {
-    "date": "2026",
-    "title": "Second Prize in AIGC Anti-Tampering and Copyright Protection Challenge (Top 3 Worldwide)",
-    "org": "AAAI 2026"
-  },
-  {
-    "date": "2026",
-    "title": "China Scholarship Council (CSC) Scholarship for Joint Doctoral Training",
-    "org": "China Scholarship Council"
-  },
-  {
-    "date": "2025",
-    "title": "Outstanding New Graduate Student Award (Top 3 in College)",
+    "date": "2025-2026",
+    "title": "Class A, Doctoral Top Talent Development Program",
     "org": "Shenzhen University"
   },
   {
+    "date": "2025-2026",
+    "title": "Doctoral Top Innovative Talent Scholarship",
+    "org": "Shenzhen University"
+  },
+  {
+    "date": "2024",
+    "title": "Champion, International Hyperspectral Object Tracking Challenge",
+    "org": "IEEE GRSS WHISPERS"
+  },
+  {
     "date": "2023",
-    "title": "Provincial Outstanding Graduate Student",
+    "title": "Second Prize, 2nd Orbita Cup National Competition on Hyperspectral Satellite Remote Sensing Image Processing and Industry Applications",
+    "org": "Orbita Cup"
+  },
+  {
+    "date": "2023",
+    "title": "Merit Award, Dongfang Huiyan Cup Remote Sensing Image Processing Algorithm Competition",
+    "org": "Optical/SAR fusion for cloud removal, final round"
+  },
+  {
+    "date": "2019-2021",
+    "title": "National Prizes, Huawei Cup China Postgraduate Mathematical Contest in Modeling",
+    "org": "16th-18th editions: Second Prize (2019); Third Prize (2020 and 2021)"
+  },
+  {
+    "date": "2019-2020",
+    "title": "Second Prize, Hunan Provincial Postgraduate Mathematical Modeling Competition",
+    "org": "4th and 5th editions; awarded in two consecutive years"
+  },
+  {
+    "date": "2021",
+    "title": "Third Prize, 2nd Hunan Provincial Artificial Intelligence Competition",
     "org": "Hunan Province"
   },
   {
-    "date": "2023",
-    "title": "Excellence Award in Hyperspectral Remote Sensing Image Processing Challenge",
-    "org": "Huawei Cup · National Big Data and Computing Intelligence Challenge"
+    "date": "2022-2026",
+    "title": "Academic Scholarship for Doctoral Students",
+    "org": "Shenzhen University"
   },
   {
-    "date": "2023",
-    "title": "Merit Student",
-    "org": "Xiangtan University"
+    "date": "2024",
+    "title": "Academic Launch Scholarship",
+    "org": "Shenzhen University"
   },
   {
     "date": "2022",
-    "title": "First Prize (Top 11 Worldwide) in Multimodal Remote Sensing Land Use Classification Challenge",
-    "org": "IEEE GRSS & ISPRS"
+    "title": "Outstanding Master's Thesis",
+    "org": "Hunan Institute of Science and Technology"
   },
   {
-    "date": "2021",
-    "title": "Second Prize in Adversarial Patch Attack and Defense Challenge (Top 27 Worldwide)",
-    "org": "NeurIPS 2021"
-  },
-  {
-    "date": "2021",
-    "title": "Second Prize in Meta-Album Visual Classification Challenge (Top 8 Worldwide)",
-    "org": "NeurIPS 2021"
-  },
-  {
-    "date": "2021",
-    "title": "Outstanding Graduate Student",
-    "org": "Xiangtan University"
+    "date": "2020-2022",
+    "title": "Academic Scholarship for Master's Students",
+    "org": "Hunan Institute of Science and Technology"
   }
 ]

@@ -3,52 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Publications - Wangquan He</title>
+    <meta name="description" content="Hyperspectral imaging, multimodal fusion, and remote sensing intelligence. Wangquan He, Shenzhen University.">
+    <title>Publications | Wangquan He</title>
+    <link rel="icon" href="../assets/favicon.png?v=cube" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/favicon.png?v=cube">
+    <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (_) {}
+    </script>
+    <script src="../script.js" defer></script>
 </head>
 <body>
-    <nav class="top-nav">
-        <ul class="nav-links" style="display:flex; gap:1.25rem; align-items:center; padding:1rem 1.25rem; max-width:1100px; margin:0 auto;">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="top-nav">
+        <a class="monogram" href="../index.html" aria-label="Wangquan He, home"><img src="../assets/favicon.png?v=cube" width="36" height="36" alt=""></a>
+        <nav aria-label="Main navigation"><ul class="nav-links">
             <li><a href="../index.html" class="nav-item">Home</a></li>
-            <li><a href="#" class="nav-item active">All Publications</a></li>
-        </ul>
-    </nav>
-
-    <div class="content-container">
-        <div class="main-wrapper">
-            <main class="main-content">
-                <section id="all-publications" class="section">
-                    <h2 class="section-title">📄 All Publications <span class="subtitle-text" id="filter-indicator"></span></h2>
-                    <p class="publication-author-legend">&dagger; Corresponding author</p>
-
-                    <div class="publication-filters" style="margin-top: 0; padding-top: 0; border-top: none;">
-                        <a href="all-publications.html" class="filter-link" id="filter-all">
-                            <i class="fas fa-list"></i> All Publications
-                        </a>
-                        <a href="all-publications.html?filter=first-author" class="filter-link" id="filter-first">
-                            <i class="fas fa-user"></i> First Author Papers
-                        </a>
-                        <a href="all-publications.html?filter=accepted" class="filter-link" id="filter-accepted">
-                            <i class="fas fa-check-circle"></i> Accepted Papers
-                        </a>
-                    </div>
-
-                    <div class="content-block" style="margin-top: 30px;">
-                        <div id="all-publications-container" class="publications-list"></div>
-                        <div class="view-all-container">
-                            <a href="../index.html" class="view-all-btn"><i class="fas fa-arrow-left"></i> Back to Homepage</a>
-                        </div>
-                    </div>
-                </section>
-            </main>
-        </div>
-    </div>
-
-    <footer class="site-footer">
-        <p>&copy; <span id="current-year"></span> Wangquan He. All rights reserved.</p>
-    </footer>
-
-    <script src="../script.js"></script>
+            <li><a href="all-publications.html" class="nav-item active" aria-current="page">Publications</a></li>
+            <li><a href="all-honors.html" class="nav-item">Awards</a></li>
+        </ul></nav>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme"><i class="fas fa-moon theme-icon-dark" aria-hidden="true"></i><i class="fas fa-sun theme-icon-light" aria-hidden="true"></i></button>
+    </header>
+    <main id="main-content" class="page-shell">
+        <section id="all-publications">
+            <div class="archive-header">
+                <a class="back-link" href="../index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to homepage</a>
+                <h1>Publications <span class="subtitle-text" id="filter-indicator"></span></h1>
+                <p>Hyperspectral imaging, multimodal fusion, and remote sensing intelligence.</p>
+            </div>
+            <div class="publication-filters" aria-label="Filter publications">
+                <a href="all-publications.html" class="filter-link" id="filter-all">All publications</a>
+                <a href="all-publications.html?filter=first-author" class="filter-link" id="filter-first">First author</a>
+                <a href="all-publications.html?filter=accepted" class="filter-link" id="filter-accepted">Accepted</a>
+            </div>
+            <p class="publication-author-legend">&dagger; Corresponding author</p>
+            <div id="all-publications-container" class="publications-list" aria-live="polite" aria-busy="true"><p class="loading-message">Loading publications...</p></div>
+            <div class="view-all-container"><a href="../index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to homepage</a></div>
+        </section>
+    </main>
+    <footer class="site-footer page-shell"><p>&copy; <span id="current-year"></span> Wangquan He</p><a href="../index.html#contact">Contact</a></footer>
 </body>
 </html>
