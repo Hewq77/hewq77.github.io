@@ -174,6 +174,10 @@ a.pub-link-btn:hover { text-decoration: underline; }
 .contact-cta { display: inline-flex; align-items: center; gap: 10px; border-radius: 32px; text-decoration: none; padding: 10px 22px; }
 .contact-footnote { font-size: 13px; }
 .contact-footnote a { color: inherit; }
+.site-views { font-size: 12px; font-variant-numeric: tabular-nums; color: #ffffffe0; white-space: nowrap; }
+.site-views:has(#busuanzi_value_site_pv:empty) { display: none; }
+.site-views::before { content: "\00b7"; margin: 0 6px 0 3px; }
+.site-views i { font-size: 10px; margin-right: 2px; }
 .back-to-top { position: fixed; z-index: 4; right: 28px; bottom: 28px; display: grid; place-items: center; width: 44px; height: 44px; text-decoration: none; color: var(--ink); border-radius: 50%; background: var(--glass); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s; }
 .back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; background: color-mix(in srgb, var(--page) 75%, transparent); }
 

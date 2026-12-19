@@ -27,12 +27,35 @@ document.addEventListener('DOMContentLoaded', function() {
     makeAllLinksOpenInNewTab();
     setupLinkObserver();
     initThemeToggle();
+    loadSiteViews();
     loadScholarStats();
 
     loadNews();
     loadHonors();
     loadPublications();
 });
+
+function loadSiteViews() {
+    if (location.hostname === 'hewq77.github.io') {
+        const counter = document.createElement('script');
+        counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+        document.head.appendChild(counter);
+        return;
+    }
+
+    // Keep preview traffic separate from the public site total.
+    const value = document.getElementById('busuanzi_value_site_pv');
+    try {
+        const views = Number(localStorage.getItem('previewPageViews')) + 1;
+        localStorage.setItem('previewPageViews', views);
+        if (value) {
+            value.textContent = views.toLocaleString('en-US');
+            value.parentElement.title = 'Local preview only';
+        }
+    } catch {
+        // Leave the counter hidden if browser storage is unavailable.
+    }
+}
 
 // ==================== Theme Toggle ====================
 function initThemeToggle() {
