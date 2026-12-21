@@ -596,6 +596,13 @@ function renderAllPublications(container, publications) {
     });
 }
 
+// CCF 7th edition (2026). The directory abbreviates IEEE TGRS as TGARS.
+const ccfRanks = new Map([
+    ['IEEE Transactions on Geoscience and Remote Sensing', 'B'],
+    ['IEEE Transactions on Neural Networks and Learning Systems', 'B'],
+    ['IEEE Transactions on Multimedia', 'A']
+]);
+
 function createPublicationItem(pub) {
     const item = document.createElement('li');
     item.className = 'pub-list-item with-thumbnail-expanded';
@@ -647,6 +654,16 @@ function createPublicationItem(pub) {
         detail.textContent = note.replace(/^\((.*)\)$/, '$1').replace(', IF=', ' · IF ');
         line3.appendChild(detail);
     }
+    const rank = ccfRanks.get(venue.title);
+    const badges = document.createElement('span');
+    badges.className = 'pub-badges';
+    if (rank) {
+        const badge = document.createElement('span');
+        badge.className = 'pub-ccf';
+        badge.title = 'CCF Recommended List, 7th edition (2026)';
+        badge.textContent = 'CCF ' + rank;
+        badges.appendChild(badge);
+    }
     if (Number.isInteger(pub.citations)) {
         const citation = document.createElement(pub.scholarCites ? 'a' : 'span');
         citation.className = 'pub-citations';
@@ -659,8 +676,9 @@ function createPublicationItem(pub) {
             citation.target = '_blank';
             citation.rel = 'noopener noreferrer';
         }
-        line3.appendChild(citation);
+        badges.appendChild(citation);
     }
+    if (badges.childElementCount) line3.appendChild(badges);
     content.appendChild(line3);
 
     if (pub.tags && Array.isArray(pub.tags)) {

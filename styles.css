@@ -125,12 +125,17 @@ a.pub-title-text:hover { text-decoration: underline; }
 [data-theme='dark'] .pub-venue { background: #282d32; box-shadow: inset 0 0 0 1px #ffffff25; }
 .pub-venue-year { border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent); padding-left: 6px; font-weight: 500; }
 .pub-venue-note { color: var(--secondary); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pub-citations {
+.pub-badges { display: inline-flex; align-items: center; gap: 8px; }
+.pub-ccf, .pub-citations {
     padding: 3px 8px;
     border-radius: 5px;
     font-size: 12px;
     line-height: 1.45;
     white-space: nowrap;
+}
+.pub-ccf { color: #814d0a; background: #fff5df; font-weight: 600; }
+[data-theme='dark'] .pub-ccf { color: #ffda94; background: #362b18; }
+.pub-citations {
     color: #10665e;
     background: color-mix(in srgb, currentColor 9%, transparent);
     text-decoration: none;
