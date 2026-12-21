@@ -2,6 +2,7 @@
   {
     "title": "Adaptive Expert Learning for Hyperspectral and Multispectral Image Fusion",
     "citations": 45,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "2184727068614364446",
     "authors": "<strong>Wangquan He</strong>, Yixun Cai, Qi Ren, Abuduwaili Ruze, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -26,7 +27,8 @@
   },
   {
     "title": "LGCT: Local-Global Collaborative Transformer for Fusion of Hyperspectral and Multispectral Images",
-    "citations": 54,
+    "citations": 55,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "9933716317016999543",
     "authors": "<strong>Wangquan He</strong>, Xiyou Fu, Nanying Li, Qi Ren, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -51,7 +53,8 @@
   },
   {
     "title": "A New Context-Aware Framework for Defending Against Adversarial Attacks in Hyperspectral Image Classification",
-    "citations": 61,
+    "citations": 62,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "3543578719531786392",
     "authors": "Bing Tu, <strong>Wangquan He</strong>, Qianming Li, Yishu Peng<sup>&dagger;</sup>, Antonio Plaza",
     "type": "accepted",
@@ -77,6 +80,7 @@
   {
     "title": "DeSAM2: Detection-Driven SAM2 for Hyperspectral Object Tracking",
     "citations": 8,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "7476167991130569626",
     "authors": "<strong>Wangquan He</strong>, Qi Ren, Hongtao Zhang, Ziqian Mo, Nanying Li, Meng Xu, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -98,6 +102,7 @@
   {
     "title": "Fully Convolutional Network-Based Nonlocal-Dependent Learning for Hyperspectral Image Classification",
     "citations": 19,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "9119331154777567399",
     "authors": "Bing Tu, <strong>Wangquan He</strong>, Qianming Li<sup>&dagger;</sup>, Yishu Peng, Siyuan Chen",
     "type": "accepted",
@@ -119,6 +124,7 @@
   {
     "title": "Hyperspectral Classification via Global-Local Hierarchical Weighting Fusion Network",
     "citations": 27,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "12661850048411267093",
     "authors": "Bing Tu, <strong>Wangquan He</strong>, Wei He<sup>&dagger;</sup>, Xianfeng Ou, Antonio Plaza",
     "type": "accepted",
@@ -140,6 +146,7 @@
   {
     "title": "DAHNet: A Decomposition and Aggregation Hybrid Network for Hyperspectral Object Detection",
     "citations": 2,
+    "citationsUpdated": "2026-12-13",
     "scholarCites": "15527052893791677092",
     "authors": "Meng Xu, Hongtao Zhang, <strong>Wangquan He</strong>, Shuyu Zhang, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -165,6 +172,7 @@
   {
     "title": "Local-Global Progressive Network for Hyperspectral and Multispectral Image Fusion",
     "citations": 1,
+    "citationsUpdated": "2026-12-13",
     "scholarCites": "7771063263006879434",
     "authors": "Shuyu Zhang, Yixun Cai, <strong>Wangquan He</strong>, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -186,6 +194,7 @@
   {
     "title": "TMMSAM2: Tracker-Aided Multitemporal Memory SAM2 for Hyperspectral Object Tracking",
     "citations": 1,
+    "citationsUpdated": "2026-12-13",
     "scholarCites": "2238379780407837634",
     "authors": "Xiyou Fu, Ting Zhang, Xiaoyu Zhang, Mingying Lin, Zijun Lv, <strong>Wangquan He</strong>, Qi Ren, Meng Xu, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -207,6 +216,7 @@
   {
     "title": "Region-Aware MoE Network for Hyperspectral and Multispectral Image Fusion",
     "citations": 22,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "15383780573890464043",
     "authors": "Nan Xiao, Xiyou Fu, Qi Ren, <strong>Wangquan He</strong>, Siqi Wei, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -232,6 +242,7 @@
   {
     "title": "DiLAST: Leveraging Differential RGB Features for Hyperspectral Image Super-Resolution",
     "citations": 7,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "9419032938640066136",
     "authors": "Qi Ren, Meng Xu, Nanying Li, <strong>Wangquan He</strong>, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -257,6 +268,7 @@
   {
     "title": "Fuzzy Boundary-Aware Network for Hyperspectral Individual Tree Fine Recognition",
     "citations": 5,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "10628685126233092307",
     "authors": "Nanying Li, Shuguo Jiang, Yuxin Zhou, <strong>Wangquan He</strong>, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -278,6 +290,7 @@
   {
     "title": "Hyperspectral Image Classification Using a Superpixel-Pixel-Subpixel Multilevel Network",
     "citations": 48,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "6670463167059740308",
     "authors": "Bing Tu, Qi Ren, Qianming Li, <strong>Wangquan He</strong>, Wei He<sup>&dagger;</sup>",
     "type": "accepted",
@@ -299,6 +312,7 @@
   {
     "title": "Spatial-Spectral Gabor-based Hyperspectral Image Classification",
     "citations": 0,
+    "citationsUpdated": "2026-12-13",
     "authors": "Sen Jia, Shuyu Zhang, Qi Ren, <strong>Wangquan He</strong>, Meng Xu, Jiasong Zhu",
     "type": "book",
     "isFirstAuthor": false,
@@ -319,6 +333,7 @@
   {
     "title": "Multiscale Adaptive Convolution for Hyperspectral Image Classification",
     "citations": 13,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "18247252908692489362",
     "authors": "Qi Ren, Bing Tu<sup>&dagger;</sup>, Qianming Li, <strong>Wangquan He</strong>, Yishu Peng",
     "type": "accepted",
@@ -339,6 +354,7 @@
   {
     "title": "Robust Learning of Mislabeled Training Samples for Remote Sensing Image Scene Classification",
     "citations": 16,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "12558376160298835123",
     "authors": "Bing Tu<sup>&dagger;</sup>, Wenlan Kuang, <strong>Wangquan He</strong>, Guoyun Zhang, Yishu Peng",
     "type": "accepted",
@@ -358,7 +374,8 @@
   },
   {
     "title": "A Spectral-Spatial Attention Aggregation Network for Hyperspectral Imagery Classification",
-    "citations": 7,
+    "citations": 8,
+    "citationsUpdated": "2026-12-22",
     "scholarCites": "2955430837199188191",
     "authors": "Wenlan Kuang, Bing Tu<sup>&dagger;</sup>, <strong>Wangquan He</strong>, Guoyun Zhang, Yishu Peng",
     "type": "accepted",
@@ -378,6 +395,7 @@
   {
     "title": "MCARNet: Mixed Convolution-Attention-Residual Network for Hyperspectral Image Classification of Cholangiocarcinoma",
     "citations": 0,
+    "citationsUpdated": "2026-12-13",
     "authors": "Jiaqi Xue, <strong>Wangquan He</strong>, Songxin Ye, Hong Liang, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
     "isFirstAuthor": false,

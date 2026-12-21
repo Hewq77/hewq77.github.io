@@ -670,7 +670,7 @@ function createPublicationItem(pub) {
         const count = document.createElement('strong');
         count.textContent = pub.citations;
         citation.append('Cited by ', count);
-        citation.title = 'Google Scholar, 2026-12-13';
+        citation.title = pub.citationsUpdated ? 'Google Scholar, ' + pub.citationsUpdated : 'Google Scholar';
         if (pub.scholarCites) {
             citation.href = 'https://scholar.google.com/scholar?cites=' + pub.scholarCites;
             citation.target = '_blank';
