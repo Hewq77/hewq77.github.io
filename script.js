@@ -769,6 +769,16 @@ function renderNewsItems(newsData, container) {
         contentElement.className = 'news-content';
 
         contentElement.innerHTML = newsItem.content || '';
+        const venue = contentElement.querySelector('.news-venue');
+        if (venue) {
+            const rank = ccfRanks.get(getVenueFullName(venue.textContent));
+            if (rank) {
+                const label = document.createElement('span');
+                label.className = 'news-ccf';
+                label.textContent = '(CCF ' + rank + ')';
+                venue.append(' ', label);
+            }
+        }
 
         if (Array.isArray(newsItem.links)) {
             newsItem.links.forEach(link => {
@@ -1005,6 +1015,7 @@ function getVenueFullName(venueStr) {
 
     if (s.toLowerCase().includes('arxiv')) return 'arXiv preprint';
     if (s.includes('TGRS')) return 'IEEE Transactions on Geoscience and Remote Sensing';
+    if (s.includes('TMM')) return 'IEEE Transactions on Multimedia';
     if (s.includes('TNNLS')) return 'IEEE Transactions on Neural Networks and Learning Systems';
     if (s.includes('Geodesy') && s.includes('Geoinformation')) return 'Journal of Geodesy and Geoinformation Science';
     if (s.includes('Geodaetica') || s.includes('测绘学报')) return '测绘学报 (Acta Geodaetica et Cartographica Sinica)';

@@ -1,15 +1,15 @@
 [
   {
     "date": "2026.12",
-    "content": "<strong>PIMoE</strong> accepted by <strong>IEEE TMM (CCF A)</strong>&nbsp;&middot;&nbsp;<strong>First author</strong>"
+    "content": "<strong>PIMoE</strong> accepted by <strong class=\"news-venue\">IEEE TMM</strong>&nbsp;&middot;&nbsp;<strong>First author</strong>"
   },
   {
     "date": "2026.07",
-    "content": "<a href=\"https://ieeexplore.ieee.org/document/11597947/\">TMMSAM2</a> for hyperspectral object tracking&nbsp;&middot; <strong>IEEE TNNLS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
+    "content": "<a href=\"https://ieeexplore.ieee.org/document/11597947/\">TMMSAM2</a> for hyperspectral object tracking&nbsp;&middot; <strong class=\"news-venue\">IEEE TNNLS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
   },
   {
     "date": "2026.06",
-    "content": "<a href=\"https://ieeexplore.ieee.org/document/11589378/\">LGPNet</a> for image fusion&nbsp;&middot; <strong>IEEE TGRS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
+    "content": "<a href=\"https://ieeexplore.ieee.org/document/11589378/\">LGPNet</a> for image fusion&nbsp;&middot; <strong class=\"news-venue\">IEEE TGRS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
   },
   {
     "date": "2026.05",
@@ -17,10 +17,10 @@
   },
   {
     "date": "2026.04",
-    "content": "<a href=\"https://ieeexplore.ieee.org/document/11471838/\">RAMoE</a> for image fusion&nbsp;&middot; <strong>IEEE TGRS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
+    "content": "<a href=\"https://ieeexplore.ieee.org/document/11471838/\">RAMoE</a> for image fusion&nbsp;&middot; <strong class=\"news-venue\">IEEE TGRS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
   },
   {
     "date": "2026.02",
-    "content": "<a href=\"https://ieeexplore.ieee.org/document/11396057/\">DAHNet</a> for hyperspectral object detection&nbsp;&middot; <strong>IEEE TGRS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
+    "content": "<a href=\"https://ieeexplore.ieee.org/document/11396057/\">DAHNet</a> for hyperspectral object detection&nbsp;&middot; <strong class=\"news-venue\">IEEE TGRS</strong>&nbsp;&middot;&nbsp;<small>Co-author</small>"
   }
 ]
