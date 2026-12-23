@@ -1,0 +1,10 @@
+@inproceedings{He2024DeSAM2,
+  author = {He, Wangquan and Ren, Qi and Zhang, Hongtao and Mo, Ziqian and Li, Nanying and Xu, Meng and Jia, Sen},
+  title = {{DeSAM2}: Detection-Driven {SAM2} for Hyperspectral Object Tracking},
+  booktitle = {2024 14th Workshop on Hyperspectral Imaging and Signal Processing: Evolution in Remote Sensing (WHISPERS)},
+  year = {2024},
+  pages = {1--5},
+  publisher = {IEEE},
+  doi = {10.1109/WHISPERS65427.2024.10876417},
+  url = {https://doi.org/10.1109/WHISPERS65427.2024.10876417}
+}

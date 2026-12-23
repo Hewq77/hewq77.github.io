@@ -1,0 +1,10 @@
+@article{He2025AELF,
+  author = {He, Wangquan and Cai, Yixun and Ren, Qi and Ruze, Abuduwaili and Jia, Sen},
+  title = {Adaptive Expert Learning for Hyperspectral and Multispectral Image Fusion},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2025},
+  volume = {63},
+  pages = {1--15},
+  doi = {10.1109/TGRS.2025.3620897},
+  url = {https://doi.org/10.1109/TGRS.2025.3620897}
+}

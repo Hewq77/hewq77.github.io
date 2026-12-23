@@ -1,0 +1,10 @@
+@article{Tu2023Superpixel,
+  author = {Tu, Bing and Ren, Qi and Li, Qianming and He, Wangquan and He, Wei},
+  title = {Hyperspectral Image Classification Using a Superpixel-Pixel-Subpixel Multilevel Network},
+  journal = {IEEE Transactions on Instrumentation and Measurement},
+  year = {2023},
+  volume = {72},
+  pages = {1--16},
+  doi = {10.1109/TIM.2023.3271713},
+  url = {https://doi.org/10.1109/TIM.2023.3271713}
+}

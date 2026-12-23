@@ -1,0 +1,10 @@
+@article{Ren2022Multiscale,
+  author = {Ren, Qi and Tu, Bing and Li, Qianming and He, Wangquan and Peng, Yishu},
+  title = {Multiscale Adaptive Convolution for Hyperspectral Image Classification},
+  journal = {IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing},
+  year = {2022},
+  volume = {15},
+  pages = {5115--5130},
+  doi = {10.1109/JSTARS.2022.3185125},
+  url = {https://doi.org/10.1109/JSTARS.2022.3185125}
+}

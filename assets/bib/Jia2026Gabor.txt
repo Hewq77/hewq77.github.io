@@ -1,0 +1,11 @@
+@incollection{Jia2026Gabor,
+  author = {Jia, Sen and Zhang, Shuyu and Ren, Qi and He, Wangquan and Xu, Meng and Zhu, Jiasong},
+  title = {Spatial-Spectral {Gabor}-based Hyperspectral Image Classification},
+  booktitle = {Machine-Learning-Based Hyperspectral Image Processing},
+  year = {2026},
+  chapter = {14},
+  pages = {351--388},
+  publisher = {Wiley},
+  doi = {10.1002/9781394267880.ch14},
+  url = {https://doi.org/10.1002/9781394267880.ch14}
+}

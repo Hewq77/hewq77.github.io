@@ -691,10 +691,15 @@ function createPublicationItem(pub) {
 
             const button = document.createElement(usableLink ? 'a' : 'span');
             button.className = 'pub-link-btn';
-            const icon = document.createElement('i');
-            icon.className = label === 'Code' ? 'fab fa-github' : 'fas fa-file-lines';
-            icon.setAttribute('aria-hidden', 'true');
-            button.append(icon, document.createTextNode(label));
+            if (label === 'Bibtex') {
+                button.textContent = '[Bibtex]';
+                button.title = 'BibTeX: ' + pub.title + ' (opens in new tab)';
+            } else {
+                const icon = document.createElement('i');
+                icon.className = label === 'Code' ? 'fab fa-github' : 'fas fa-file-lines';
+                icon.setAttribute('aria-hidden', 'true');
+                button.append(icon, document.createTextNode(label));
+            }
 
             if (usableLink) {
                 button.href = normalizeAssetPath(tag.link);

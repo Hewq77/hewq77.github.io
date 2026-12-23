@@ -1,0 +1,10 @@
+@article{He2024LGCT,
+  author = {He, Wangquan and Fu, Xiyou and Li, Nanying and Ren, Qi and Jia, Sen},
+  title = {{LGCT}: Local-Global Collaborative Transformer for Fusion of Hyperspectral and Multispectral Images},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2024},
+  volume = {62},
+  pages = {1--14},
+  doi = {10.1109/TGRS.2024.3491109},
+  url = {https://doi.org/10.1109/TGRS.2024.3491109}
+}

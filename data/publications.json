@@ -21,6 +21,10 @@
       {
         "text": "Code",
         "link": "https://github.com/Hewq77/AELF"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/He2025AELF.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/AELF.png"
@@ -47,6 +51,10 @@
       {
         "text": "Code",
         "link": "https://github.com/Hewq77/LGCT"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/He2024LGCT.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/LGCT.png"
@@ -73,6 +81,10 @@
       {
         "text": "Code",
         "link": "https://github.com/Hewq77/RCCA"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Tu2023ContextAware.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/RCCA.png"
@@ -95,6 +107,10 @@
       {
         "text": "Paper",
         "link": "https://ieeexplore.ieee.org/abstract/document/10876417/"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/He2024DeSAM2.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/DeSAM2.png"
@@ -117,6 +133,10 @@
       {
         "text": "Paper",
         "link": "https://ieeexplore.ieee.org/abstract/document/9916197"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Tu2022Nonlocal.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/NDLNet.png"
@@ -139,6 +159,10 @@
       {
         "text": "Paper",
         "link": "https://ieeexplore.ieee.org/abstract/document/9645230"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Tu2022GlobalLocal.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/GLH-WFN.png"
@@ -165,6 +189,10 @@
       {
         "text": "Code",
         "link": "https://github.com/tianyufighter/DAHNet"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Xu2026DAHNet.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/DAHNet.png"
@@ -187,6 +215,10 @@
       {
         "text": "Paper",
         "link": "https://ieeexplore.ieee.org/document/11589378"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Zhang2026LGPNet.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/LGPNet.png"
@@ -209,6 +241,10 @@
       {
         "text": "Paper",
         "link": "https://ieeexplore.ieee.org/document/11597947/"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Fu2026TMMSAM2.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/TMMSAM2.png"
@@ -235,6 +271,10 @@
       {
         "text": "Code",
         "link": "https://github.com/XXn25/RAMoE"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Xiao2026RAMoE.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/RAMoE.png"
@@ -261,6 +301,10 @@
       {
         "text": "Code",
         "link": "https://github.com/renqi1998/DiLAST"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Ren2025DiLAST.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/DiLAST.png"
@@ -283,6 +327,10 @@
       {
         "text": "Paper",
         "link": "https://ieeexplore.ieee.org/abstract/document/11053219"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Li2025FuzzyBoundary.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/FBAN.png"
@@ -305,6 +353,10 @@
       {
         "text": "Paper",
         "link": "https://ieeexplore.ieee.org/abstract/document/10115248"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Tu2023Superpixel.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/SPSM.png"
@@ -326,6 +378,10 @@
       {
         "text": "Paper",
         "link": "https://onlinelibrary.wiley.com/doi/abs/10.1002/9781394267880.ch14"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Jia2026Gabor.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/SSGHSIC.webp"
@@ -348,6 +404,10 @@
       {
         "text": "Paper",
         "link": "https://ieeexplore.ieee.org/abstract/document/9802660"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Ren2022Multiscale.txt"
       }
     ]
   },
@@ -369,6 +429,10 @@
       {
         "text": "Paper",
         "link": "https://ieeexplore.ieee.org/document/9200690/"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Tu2020Mislabeled.txt"
       }
     ]
   },
@@ -389,6 +453,10 @@
       {
         "text": "Paper",
         "link": "https://www.tandfonline.com/doi/full/10.1080/01431161.2021.1954715"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Kuang2021SpectralSpatial.txt"
       }
     ]
   },
@@ -408,6 +476,10 @@
       {
         "text": "Paper",
         "link": "https://dl.acm.org/doi/abs/10.1145/3633637.3633688"
+      },
+      {
+        "text": "Bibtex",
+        "link": "assets/bib/Xue2023MCARNet.txt"
       }
     ],
     "thumbnail": "assets/publications/placeholder/MCARNet.png"

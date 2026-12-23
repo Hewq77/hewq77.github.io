@@ -1,0 +1,10 @@
+@article{Ren2025DiLAST,
+  author = {Ren, Qi and Xu, Meng and Li, Nanying and He, Wangquan and Jia, Sen},
+  title = {{DiLAST}: Leveraging Differential {RGB} Features for Hyperspectral Image Super-Resolution},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2025},
+  volume = {63},
+  pages = {1--15},
+  doi = {10.1109/TGRS.2025.3607325},
+  url = {https://doi.org/10.1109/TGRS.2025.3607325}
+}

@@ -1,0 +1,10 @@
+@inproceedings{Xue2023MCARNet,
+  author = {Xue, Jiaqi and He, Wangquan and Ye, Songxin and Liang, Hong and Jia, Sen},
+  title = {{MCARNet}: Mixed Convolution-Attention-Residual Network for Hyperspectral Image Classification of Cholangiocarcinoma},
+  booktitle = {2023 12th International Conference on Computing and Pattern Recognition},
+  year = {2023},
+  pages = {324--330},
+  publisher = {ACM},
+  doi = {10.1145/3633637.3633688},
+  url = {https://doi.org/10.1145/3633637.3633688}
+}

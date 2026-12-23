@@ -1,0 +1,10 @@
+@article{Li2025FuzzyBoundary,
+  author = {Li, Nanying and Jiang, Shuguo and Zhou, Yuxin and He, Wangquan and Jia, Sen},
+  title = {Fuzzy Boundary-Aware Network for Hyperspectral Individual Tree Fine Recognition},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2025},
+  volume = {63},
+  pages = {1--16},
+  doi = {10.1109/TGRS.2025.3582412},
+  url = {https://doi.org/10.1109/TGRS.2025.3582412}
+}

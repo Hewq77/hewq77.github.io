@@ -1,0 +1,10 @@
+@article{Xu2026DAHNet,
+  author = {Xu, Meng and Zhang, Hongtao and He, Wangquan and Zhang, Shuyu and Jia, Sen},
+  title = {{DAHNet}: A Decomposition and Aggregation Hybrid Network for Hyperspectral Object Detection},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2026},
+  volume = {64},
+  pages = {1--17},
+  doi = {10.1109/TGRS.2026.3664492},
+  url = {https://doi.org/10.1109/TGRS.2026.3664492}
+}

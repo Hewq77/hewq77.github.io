@@ -1,0 +1,10 @@
+@article{Tu2022Nonlocal,
+  author = {Tu, Bing and He, Wangquan and Li, Qianming and Peng, Yishu and Chen, Siyuan},
+  title = {Fully Convolutional Network-Based Nonlocal-Dependent Learning for Hyperspectral Image Classification},
+  journal = {IEEE Transactions on Instrumentation and Measurement},
+  year = {2022},
+  volume = {71},
+  pages = {1--14},
+  doi = {10.1109/TIM.2022.3205669},
+  url = {https://doi.org/10.1109/TIM.2022.3205669}
+}

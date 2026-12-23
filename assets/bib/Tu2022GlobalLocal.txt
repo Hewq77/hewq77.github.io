@@ -1,0 +1,10 @@
+@article{Tu2022GlobalLocal,
+  author = {Tu, Bing and He, Wangquan and He, Wei and Ou, Xianfeng and Plaza, Antonio},
+  title = {Hyperspectral Classification via Global-Local Hierarchical Weighting Fusion Network},
+  journal = {IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing},
+  year = {2022},
+  volume = {15},
+  pages = {184--200},
+  doi = {10.1109/JSTARS.2021.3133009},
+  url = {https://doi.org/10.1109/JSTARS.2021.3133009}
+}

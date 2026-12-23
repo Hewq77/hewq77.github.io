@@ -1,0 +1,10 @@
+@article{Tu2023ContextAware,
+  author = {Tu, Bing and He, Wangquan and Li, Qianming and Peng, Yishu and Plaza, Antonio},
+  title = {A New Context-Aware Framework for Defending Against Adversarial Attacks in Hyperspectral Image Classification},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2023},
+  volume = {61},
+  pages = {1--14},
+  doi = {10.1109/TGRS.2023.3250450},
+  url = {https://doi.org/10.1109/TGRS.2023.3250450}
+}

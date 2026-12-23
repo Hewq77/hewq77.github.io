@@ -1,0 +1,10 @@
+@article{Xiao2026RAMoE,
+  author = {Xiao, Nan and Fu, Xiyou and Ren, Qi and He, Wangquan and Wei, Siqi and Jia, Sen},
+  title = {Region-Aware {MoE} Network for Hyperspectral and Multispectral Image Fusion},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2026},
+  volume = {64},
+  pages = {1--15},
+  doi = {10.1109/TGRS.2026.3680287},
+  url = {https://doi.org/10.1109/TGRS.2026.3680287}
+}

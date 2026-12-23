@@ -1,0 +1,11 @@
+@article{Kuang2021SpectralSpatial,
+  author = {Kuang, Wenlan and Tu, Bing and He, Wangquan and Zhang, Guoyun and Peng, Yishu},
+  title = {A spectral-spatial attention aggregation network for hyperspectral imagery classification},
+  journal = {International Journal of Remote Sensing},
+  year = {2021},
+  volume = {42},
+  number = {19},
+  pages = {7551--7580},
+  doi = {10.1080/01431161.2021.1954715},
+  url = {https://doi.org/10.1080/01431161.2021.1954715}
+}

@@ -1,0 +1,10 @@
+@article{Zhang2026LGPNet,
+  author = {Zhang, Shuyu and Cai, Yixun and He, Wangquan and Jia, Sen},
+  title = {Local-Global Progressive Network for Hyperspectral and Multispectral Image Fusion},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2026},
+  volume = {64},
+  pages = {5520616},
+  doi = {10.1109/TGRS.2026.3708339},
+  url = {https://doi.org/10.1109/TGRS.2026.3708339}
+}

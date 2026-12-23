@@ -1,0 +1,11 @@
+@article{Fu2026TMMSAM2,
+  author = {Fu, Xiyou and Zhang, Ting and Zhang, Xiaoyu and Lin, Mingying and Lv, Zijun and He, Wangquan and Ren, Qi and Xu, Meng and Jia, Sen},
+  title = {{TMMSAM2}: Tracker-Aided Multitemporal Memory {SAM2} for Hyperspectral Object Tracking},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  year = {2026},
+  volume = {37},
+  number = {12},
+  pages = {6967--6981},
+  doi = {10.1109/TNNLS.2026.3705897},
+  url = {https://doi.org/10.1109/TNNLS.2026.3705897}
+}

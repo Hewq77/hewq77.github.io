@@ -1,0 +1,10 @@
+@article{Tu2020Mislabeled,
+  author = {Tu, Bing and Kuang, Wenlan and He, Wangquan and Zhang, Guoyun and Peng, Yishu},
+  title = {Robust Learning of Mislabeled Training Samples for Remote Sensing Image Scene Classification},
+  journal = {IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing},
+  year = {2020},
+  volume = {13},
+  pages = {5623--5639},
+  doi = {10.1109/JSTARS.2020.3025174},
+  url = {https://doi.org/10.1109/JSTARS.2020.3025174}
+}
