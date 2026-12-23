@@ -603,6 +603,51 @@ const ccfRanks = new Map([
     ['IEEE Transactions on Multimedia', 'A']
 ]);
 
+function createBibtexButton(url) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pub-link-btn bibtex-copy';
+    button.setAttribute('aria-label', 'Copy BibTeX');
+    button.title = 'Copy BibTeX';
+    const icon = document.createElement('i');
+    icon.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.setAttribute('role', 'status');
+    button.append(icon, label);
+
+    function show(state) {
+        button.dataset.state = state;
+        icon.className = state === 'success' ? 'fas fa-check' : 'fas fa-copy';
+        label.textContent = state === 'success' ? '已复制' : state === 'error' ? '复制失败' : 'BibTeX';
+    }
+
+    let resetTimer;
+    show('idle');
+    button.addEventListener('click', async () => {
+        clearTimeout(resetTimer);
+        show('idle');
+        try {
+            const citation = fetchTextWithTimeout(url, 8000).then(text => {
+                if (!text.trimStart().startsWith('@')) throw new Error('Invalid BibTeX');
+                return text;
+            });
+            // Start the clipboard write during the click, before Safari loses user activation.
+            if (navigator.clipboard?.write && window.ClipboardItem) {
+                const data = citation.then(text => new Blob([text], { type: 'text/plain' }));
+                await navigator.clipboard.write([new ClipboardItem({ 'text/plain': data })]);
+            } else {
+                const text = await citation;
+                await navigator.clipboard.writeText(text);
+            }
+            show('success');
+        } catch {
+            show('error');
+        }
+        resetTimer = setTimeout(() => show('idle'), 1800);
+    });
+    return button;
+}
+
 function createPublicationItem(pub) {
     const item = document.createElement('li');
     item.className = 'pub-list-item with-thumbnail-expanded';
@@ -688,18 +733,17 @@ function createPublicationItem(pub) {
         pub.tags.forEach(tag => {
             const label = tag.text || 'Link';
             const usableLink = hasUsableLink(tag.link);
+            if (label === 'Bibtex' && usableLink) {
+                line4.appendChild(createBibtexButton(normalizeAssetPath(tag.link)));
+                return;
+            }
 
             const button = document.createElement(usableLink ? 'a' : 'span');
             button.className = 'pub-link-btn';
-            if (label === 'Bibtex') {
-                button.textContent = '[Bibtex]';
-                button.title = 'BibTeX: ' + pub.title + ' (opens in new tab)';
-            } else {
-                const icon = document.createElement('i');
-                icon.className = label === 'Code' ? 'fab fa-github' : 'fas fa-file-lines';
-                icon.setAttribute('aria-hidden', 'true');
-                button.append(icon, document.createTextNode(label));
-            }
+            const icon = document.createElement('i');
+            icon.className = label === 'Code' ? 'fab fa-github' : 'fas fa-file-lines';
+            icon.setAttribute('aria-hidden', 'true');
+            button.append(icon, document.createTextNode(label));
 
             if (usableLink) {
                 button.href = normalizeAssetPath(tag.link);

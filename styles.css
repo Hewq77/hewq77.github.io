@@ -151,6 +151,13 @@ a.pub-citations:hover { background: color-mix(in srgb, currentColor 16%, transpa
 .pub-link-btn .fa-github { font-size: 15px; }
 .pub-link-btn:has(.fa-github) { color: var(--ink); }
 a.pub-link-btn:hover { text-decoration: underline; }
+.bibtex-copy { border: 0; padding: 0; min-width: 66px; color: var(--link); background: none; }
+.bibtex-copy[data-state='idle']:hover { color: var(--link-hover); text-decoration: underline; }
+.bibtex-copy:not([data-state='idle']) { font-size: 12px; }
+.bibtex-copy[data-state='success'] { color: #087565; }
+.bibtex-copy[data-state='error'] { color: #b83232; }
+[data-theme='dark'] .bibtex-copy[data-state='success'] { color: #82dfcf; }
+[data-theme='dark'] .bibtex-copy[data-state='error'] { color: #ff9999; }
 .pub-link-btn.is-placeholder, .loading-message, .empty-state { color: var(--muted); }
 .contact-footer {
     position: relative;
