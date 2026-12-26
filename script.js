@@ -30,9 +30,16 @@ document.addEventListener('DOMContentLoaded', function() {
     loadSiteViews();
     loadScholarStats();
 
-    loadNews();
-    loadHonors();
-    loadPublications();
+    const initialHash = location.hash;
+    const sectionsReady = Promise.all([loadNews(), loadHonors(), loadPublications(), document.fonts.ready]);
+    // The async lists change the position of deep links below the profile.
+    if (['#research', '#honors', '#contact'].includes(initialHash)) {
+        sectionsReady.then(() => {
+            if (location.hash === initialHash) {
+                document.getElementById(initialHash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+            }
+        });
+    }
 });
 
 function loadSiteViews() {
@@ -370,6 +377,35 @@ function setupNavHighlight() {
 
     const indicator = document.querySelector('.glass-nav-indicator');
     const progress = document.querySelector('.reading-progress');
+    const nav = header?.querySelector('.glass-nav');
+    let hoveredLink = null;
+
+    function moveIndicator() {
+        // Hover previews a destination without changing the current section.
+        const link = hoveredLink || nav.querySelector('a:focus-visible') || nav.querySelector('[aria-current]');
+        if (!link) return;
+        indicator.style.width = link.offsetWidth + 'px';
+        indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+    }
+
+    for (const link of links) {
+        link.addEventListener('pointerenter', event => {
+            if (event.pointerType !== 'mouse') return;
+            hoveredLink = link;
+            moveIndicator();
+        });
+    }
+    nav?.addEventListener('pointerleave', () => {
+        hoveredLink = null;
+        moveIndicator();
+    });
+    nav?.addEventListener('focusin', event => {
+        if (!event.target.matches(':focus-visible')) return;
+        hoveredLink = null;
+        moveIndicator();
+    });
+    nav?.addEventListener('focusout', moveIndicator);
+
     function update() {
         let current = sections[0];
         sections.forEach(section => {
@@ -385,12 +421,11 @@ function setupNavHighlight() {
             link.classList.toggle('active', active);
             if (active) {
                 link.setAttribute('aria-current', 'location');
-                indicator.style.width = link.offsetWidth + 'px';
-                indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
             } else {
                 link.removeAttribute('aria-current');
             }
         });
+        if (nav) moveIndicator();
         if (progress) {
             const max = document.documentElement.scrollHeight - innerHeight;
             progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
@@ -422,7 +457,7 @@ function loadNews() {
         return;
     }
 
-    fetch(getDataPath('news.json'))
+    return fetch(getDataPath('news.json'))
         .then(handleJsonResponse)
         .then(items => {
             if (homeContainer) {
@@ -445,7 +480,7 @@ function loadHonors() {
         return;
     }
 
-    fetch(getDataPath('honors.json'))
+    return fetch(getDataPath('honors.json'))
         .then(handleJsonResponse)
         .then(items => {
             if (homeContainer) {
@@ -468,7 +503,7 @@ function loadPublications() {
         return;
     }
 
-    fetch(getDataPath('publications.json'))
+    return fetch(getDataPath('publications.json'))
         .then(handleJsonResponse)
         .then(publications => {
             if (featuredContainer) {
@@ -868,9 +903,10 @@ function renderHonorsItems(honorsData, container) {
         const titleElement = document.createElement('h3');
         titleElement.textContent = honorItem.title || '';
         if (honorItem.title?.startsWith('Champion,')) {
-            const medal = document.createElement('i');
-            medal.className = 'fas fa-medal';
+            const medal = document.createElement('span');
+            medal.className = 'champion-medal';
             medal.setAttribute('aria-hidden', 'true');
+            medal.textContent = '1';
             titleElement.prepend(medal);
         } else if (honorItem.title?.includes('Huawei Cup')) {
             titleElement.classList.add('huawei-cup');
@@ -880,6 +916,11 @@ function renderHonorsItems(honorsData, container) {
         const descElement = document.createElement('p');
         if (honorItem.description) {
             descElement.innerHTML = honorItem.description;
+        } else if (honorItem.orgUrl) {
+            const link = document.createElement('a');
+            link.href = honorItem.orgUrl;
+            link.textContent = honorItem.org;
+            descElement.appendChild(link);
         } else {
             descElement.textContent = honorItem.org || '';
             const isHnist = honorItem.org === 'Hunan Institute of Science and Technology';

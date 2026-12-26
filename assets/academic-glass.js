@@ -28,8 +28,10 @@
 (() => {
   const canvas = document.getElementById('spectral-landscape');
   const pen = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame, lastDraw = 0, visible = false;
 
-  function ridge(width, height, right) {
+  function ridge(width, height, right, phase, mobile) {
     const gradient = pen.createLinearGradient(0, 0, width, 0);
     gradient.addColorStop(0, '#4082b6aa');
     gradient.addColorStop(.38, right ? '#438baaab' : '#348f95ab');
@@ -40,26 +42,31 @@
     accent.addColorStop(.55, '#c38b55');
     accent.addColorStop(1, '#c38b5500');
     const peak = x => Math.exp(-x * x);
-    for (let i = 0; i <= 27; i++) {
-      const t = i / 27;
+    const bands = mobile ? 14 : 28;
+    for (let i = 0; i < bands; i++) {
+      const t = i / (bands - 1);
+      const highlight = i === Math.round(bands * .43);
+      const swell = Math.sin(phase + t * 2.2);
+      const a = (right ? .42 : .24) + .043 * swell;
+      const b = a + .31 + .032 * Math.cos(phase - t);
       pen.beginPath();
-      for (let x = 0; x <= width; x += 2) {
+      for (let x = 0; x <= width; x += mobile ? 1 : 2) {
         const u = x / width;
-        const a = right ? .42 : .24;
-        const y = .56 * t + .13 * Math.sin(u * 8 - t * 3)
-          - .47 * peak((u - a - .18 * t) * 6)
-          - .24 * peak((u - a - .31 + .15 * t) * 10)
-          + .025 * Math.sin(24 * u + t * 4);
+        const y = .56 * t + .13 * Math.sin(u * 8 - t * 3 + .44 * swell)
+          - (.47 + .046 * swell) * peak((u - a - .18 * t) * 6)
+          - (.24 - .053 * swell) * peak((u - b + .15 * t) * 10)
+          + .025 * Math.sin(24 * u + t * 4 - phase);
         pen.lineTo(x, height * y);
       }
-      pen.lineWidth = i === 12 ? 1.35 : .8;
-      pen.strokeStyle = i === 12 ? accent : gradient;
-      pen.globalAlpha = i === 12 ? .55 : .24 + .25 * Math.sin(t * Math.PI);
+      pen.lineWidth = highlight ? 1.4 : .85;
+      pen.strokeStyle = highlight ? accent : gradient;
+      pen.globalAlpha = highlight ? .64 : .28 + .27 * Math.sin(t * Math.PI);
       pen.stroke();
     }
   }
 
-  function draw() {
+  function refresh() {
+    cancelAnimationFrame(frame);
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const ratio = Math.min(2, devicePixelRatio || 1);
     canvas.width = Math.round(w * ratio);
@@ -68,11 +75,27 @@
     const width = mobile ? (w - Math.min(208, Math.max(176, w * .49))) / 2 : Math.min(540, (w - 800) / 2);
     const height = Math.min(width * .76, h * .22);
     if (width < 95 && !mobile) return;
-    pen.setTransform(ratio, 0, 0, ratio, 0, h * (mobile ? .66 : .69) * ratio);
-    ridge(width, height, false);
-    pen.setTransform(-ratio, 0, 0, ratio, w * ratio, h * (mobile ? .32 : .23) * ratio);
-    ridge(width, height, true);
+    const animate = visible && !document.hidden && !reduced.matches;
+    function draw(now) {
+      if (animate) frame = requestAnimationFrame(draw);
+      if (now && now - lastDraw < 1000 / 30 - 1) return;
+      lastDraw = now;
+      // Only repaint the two margins. Offset the peaks so the traces move independently.
+      for (const right of [false, true]) {
+        const y = right ? (mobile ? .32 : .23) : (mobile ? .66 : .69);
+        pen.setTransform(right ? -ratio : ratio, 0, 0, ratio, right ? w * ratio : 0, h * y * ratio);
+        pen.clearRect(0, -height, width + 2, 2 * height);
+        ridge(width, height, right, right ? 2.4 - now * .00038 : now * .00046, mobile);
+      }
+    }
+    draw(animate ? performance.now() : 0);
   }
 
-  new ResizeObserver(draw).observe(canvas);
+  new ResizeObserver(refresh).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    refresh();
+  }).observe(canvas);
+  reduced.addEventListener('change', refresh);
+  document.addEventListener('visibilitychange', refresh);
 })();
