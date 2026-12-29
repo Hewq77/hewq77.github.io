@@ -1,8 +1,10 @@
 [
   {
     "title": "Adaptive Expert Learning for Hyperspectral and Multispectral Image Fusion",
+    "topic": "enhancement",
+    "summary": "AELF enables scene-adaptive HSI-MSI fusion by coordinating region-dependent modality contributions and specialized experts to preserve spectral fidelity and spatial detail.",
     "citations": 45,
-    "citationsUpdated": "2026-12-22",
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "2184727068614364446",
     "authors": "<strong>Wangquan He</strong>, Yixun Cai, Qi Ren, Abuduwaili Ruze, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -27,12 +29,15 @@
         "link": "assets/bib/He2025AELF.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/AELF.png"
+    "thumbnail": "assets/publications/placeholder/AELF.png",
+    "thumbnailAspectRatio": 2.49555
   },
   {
     "title": "LGCT: Local-Global Collaborative Transformer for Fusion of Hyperspectral and Multispectral Images",
+    "topic": "enhancement",
+    "summary": "LGCT reconciles local detail preservation with global dependency modeling for spatially detailed, spectrally consistent HR HSI reconstruction.",
     "citations": 55,
-    "citationsUpdated": "2026-12-22",
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "9933716317016999543",
     "authors": "<strong>Wangquan He</strong>, Xiyou Fu, Nanying Li, Qi Ren, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -57,12 +62,15 @@
         "link": "assets/bib/He2024LGCT.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/LGCT.png"
+    "thumbnail": "assets/publications/placeholder/LGCT.png",
+    "thumbnailAspectRatio": 2.15543
   },
   {
     "title": "A New Context-Aware Framework for Defending Against Adversarial Attacks in Hyperspectral Image Classification",
+    "topic": "robustness",
+    "summary": "RCCA strengthens adversarial robustness in HSI classification by separating class-specific context and refining reliable long-range dependencies.",
     "citations": 62,
-    "citationsUpdated": "2026-12-22",
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "3543578719531786392",
     "authors": "Bing Tu, <strong>Wangquan He</strong>, Qianming Li, Yishu Peng<sup>&dagger;</sup>, Antonio Plaza",
     "type": "accepted",
@@ -87,12 +95,15 @@
         "link": "assets/bib/Tu2023ContextAware.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/RCCA.png"
+    "thumbnail": "assets/publications/placeholder/RCCA.png",
+    "thumbnailAspectRatio": 2.17949
   },
   {
     "title": "DeSAM2: Detection-Driven SAM2 for Hyperspectral Object Tracking",
+    "topic": "understanding",
+    "summary": "DeSAM2 enables robust HSI object tracking in dynamic scenes through discriminative band selection and detection-guided SAM2 prompting.",
     "citations": 8,
-    "citationsUpdated": "2026-12-22",
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "7476167991130569626",
     "authors": "<strong>Wangquan He</strong>, Qi Ren, Hongtao Zhang, Ziqian Mo, Nanying Li, Meng Xu, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -113,12 +124,15 @@
         "link": "assets/bib/He2024DeSAM2.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/DeSAM2.png"
+    "thumbnail": "assets/publications/placeholder/DeSAM2.png",
+    "thumbnailAspectRatio": 2.3275
   },
   {
     "title": "Fully Convolutional Network-Based Nonlocal-Dependent Learning for Hyperspectral Image Classification",
+    "topic": "understanding",
+    "summary": "NDLNet integrates nonlocal spatial context and spectral dependencies across feature levels for context-consistent HSI classification.",
     "citations": 19,
-    "citationsUpdated": "2026-12-22",
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "9119331154777567399",
     "authors": "Bing Tu, <strong>Wangquan He</strong>, Qianming Li<sup>&dagger;</sup>, Yishu Peng, Siyuan Chen",
     "type": "accepted",
@@ -139,12 +153,15 @@
         "link": "assets/bib/Tu2022Nonlocal.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/NDLNet.png"
+    "thumbnail": "assets/publications/placeholder/NDLNet.png",
+    "thumbnailAspectRatio": 2.25637
   },
   {
     "title": "Hyperspectral Classification via Global-Local Hierarchical Weighting Fusion Network",
+    "topic": "understanding",
+    "summary": "GLH-WFN integrates global-local spectral and spatial representations through hierarchical interaction for discriminative HSI classification.",
     "citations": 27,
-    "citationsUpdated": "2026-12-22",
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "12661850048411267093",
     "authors": "Bing Tu, <strong>Wangquan He</strong>, Wei He<sup>&dagger;</sup>, Xianfeng Ou, Antonio Plaza",
     "type": "accepted",
@@ -165,10 +182,13 @@
         "link": "assets/bib/Tu2022GlobalLocal.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/GLH-WFN.png"
+    "thumbnail": "assets/publications/placeholder/GLH-WFN.png",
+    "thumbnailAspectRatio": 2.20915
   },
   {
     "title": "DAHNet: A Decomposition and Aggregation Hybrid Network for Hyperspectral Object Detection",
+    "topic": "understanding",
+    "summary": "DAHNet addresses spectral redundancy and feature coupling through spectral-spatial decomposition and complementary aggregation for HSI object detection.",
     "citations": 2,
     "citationsUpdated": "2026-12-13",
     "scholarCites": "15527052893791677092",
@@ -195,10 +215,13 @@
         "link": "assets/bib/Xu2026DAHNet.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/DAHNet.png"
+    "thumbnail": "assets/publications/placeholder/DAHNet.png",
+    "thumbnailAspectRatio": 1.85618
   },
   {
     "title": "Local-Global Progressive Network for Hyperspectral and Multispectral Image Fusion",
+    "topic": "enhancement",
+    "summary": "LGPNet enables HSI-MSI fusion through cross-modal interference suppression and progressive local-global integration of spatial-spectral features.",
     "citations": 1,
     "citationsUpdated": "2026-12-13",
     "scholarCites": "7771063263006879434",
@@ -221,10 +244,13 @@
         "link": "assets/bib/Zhang2026LGPNet.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/LGPNet.png"
+    "thumbnail": "assets/publications/placeholder/LGPNet.png",
+    "thumbnailAspectRatio": 2.3587
   },
   {
     "title": "TMMSAM2: Tracker-Aided Multitemporal Memory SAM2 for Hyperspectral Object Tracking",
+    "topic": "understanding",
+    "summary": "TMMSAM2 enables training-free HSI tracking with SAM2 through multitemporal memory selection and constraint-driven correction of unreliable predictions.",
     "citations": 1,
     "citationsUpdated": "2026-12-13",
     "scholarCites": "2238379780407837634",
@@ -247,12 +273,15 @@
         "link": "assets/bib/Fu2026TMMSAM2.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/TMMSAM2.png"
+    "thumbnail": "assets/publications/placeholder/TMMSAM2.png",
+    "thumbnailAspectRatio": 1.63186
   },
   {
     "title": "Region-Aware MoE Network for Hyperspectral and Multispectral Image Fusion",
-    "citations": 22,
-    "citationsUpdated": "2026-12-22",
+    "topic": "enhancement",
+    "summary": "RAMoE models spatially varying modality complementarity through region-specialized experts and shared global context for adaptive HSI-MSI fusion.",
+    "citations": 23,
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "15383780573890464043",
     "authors": "Nan Xiao, Xiyou Fu, Qi Ren, <strong>Wangquan He</strong>, Siqi Wei, Sen Jia<sup>&dagger;</sup>",
     "type": "accepted",
@@ -277,10 +306,13 @@
         "link": "assets/bib/Xiao2026RAMoE.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/RAMoE.png"
+    "thumbnail": "assets/publications/placeholder/RAMoE.png",
+    "thumbnailAspectRatio": 2.2147
   },
   {
     "title": "DiLAST: Leveraging Differential RGB Features for Hyperspectral Image Super-Resolution",
+    "topic": "enhancement",
+    "summary": "DiLAST reconstructs HSI from RGB observations by exploiting interchannel differences, cross-scale dependencies, and low-rank spectral structure.",
     "citations": 7,
     "citationsUpdated": "2026-12-22",
     "scholarCites": "9419032938640066136",
@@ -307,10 +339,13 @@
         "link": "assets/bib/Ren2025DiLAST.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/DiLAST.png"
+    "thumbnail": "assets/publications/placeholder/DiLAST.png",
+    "thumbnailAspectRatio": 2.05697
   },
   {
     "title": "Fuzzy Boundary-Aware Network for Hyperspectral Individual Tree Fine Recognition",
+    "topic": "understanding",
+    "summary": "FBAN combines boundary-aware learning with adaptive crown modeling to separate overlapping tree crowns and recognize individual trees in dense forests.",
     "citations": 5,
     "citationsUpdated": "2026-12-22",
     "scholarCites": "10628685126233092307",
@@ -333,12 +368,15 @@
         "link": "assets/bib/Li2025FuzzyBoundary.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/FBAN.png"
+    "thumbnail": "assets/publications/placeholder/FBAN.png",
+    "thumbnailAspectRatio": 2.72492
   },
   {
     "title": "Hyperspectral Image Classification Using a Superpixel-Pixel-Subpixel Multilevel Network",
+    "topic": "understanding",
+    "summary": "SPSM integrates superpixel, pixel, and subpixel representations to resolve irregular land-cover structures and mixed spectra for HSI classification.",
     "citations": 48,
-    "citationsUpdated": "2026-12-22",
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "6670463167059740308",
     "authors": "Bing Tu, Qi Ren, Qianming Li, <strong>Wangquan He</strong>, Wei He<sup>&dagger;</sup>",
     "type": "accepted",
@@ -359,10 +397,13 @@
         "link": "assets/bib/Tu2023Superpixel.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/SPSM.png"
+    "thumbnail": "assets/publications/placeholder/SPSM.png",
+    "thumbnailAspectRatio": 2.09471
   },
   {
     "title": "Spatial-Spectral Gabor-based Hyperspectral Image Classification",
+    "topic": "understanding",
+    "summary": "This chapter examines spatial-spectral Gabor representations that jointly characterize spectral information and spatial texture for HSI classification.",
     "citations": 0,
     "citationsUpdated": "2026-12-13",
     "authors": "Sen Jia, Shuyu Zhang, Qi Ren, <strong>Wangquan He</strong>, Meng Xu, Jiasong Zhu",
@@ -371,8 +412,10 @@
     "showOnHomepage": true,
     "featuredOrder": 14,
     "venue": "Machine-Learning-Based Hyperspectral Image Processing",
+    "venueShortName": "Wiley",
     "venueYear": "2026",
     "year": "2026",
+    "venueNote": "Book chapter",
     "highlight": "Book",
     "tags": [
       {
@@ -384,12 +427,15 @@
         "link": "assets/bib/Jia2026Gabor.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/SSGHSIC.webp"
+    "thumbnail": "assets/publications/placeholder/SSGHSIC.webp",
+    "thumbnailAspectRatio": 0.70093
   },
   {
     "title": "Multiscale Adaptive Convolution for Hyperspectral Image Classification",
+    "topic": "understanding",
+    "summary": "MSAC adapts multiscale convolutional receptive fields to land-cover geometry, capturing complementary spatial-spectral features across irregular regions.",
     "citations": 13,
-    "citationsUpdated": "2026-12-22",
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "18247252908692489362",
     "authors": "Qi Ren, Bing Tu<sup>&dagger;</sup>, Qianming Li, <strong>Wangquan He</strong>, Yishu Peng",
     "type": "accepted",
@@ -413,8 +459,10 @@
   },
   {
     "title": "Robust Learning of Mislabeled Training Samples for Remote Sensing Image Scene Classification",
+    "topic": "robustness",
+    "summary": "CMR-NLD detects mislabeled scene samples through covariance-based assessment of deep features, improving training-label reliability for scene classification.",
     "citations": 16,
-    "citationsUpdated": "2026-12-22",
+    "citationsUpdated": "2026-12-29",
     "scholarCites": "12558376160298835123",
     "authors": "Bing Tu<sup>&dagger;</sup>, Wenlan Kuang, <strong>Wangquan He</strong>, Guoyun Zhang, Yishu Peng",
     "type": "accepted",
@@ -438,6 +486,8 @@
   },
   {
     "title": "A Spectral-Spatial Attention Aggregation Network for Hyperspectral Imagery Classification",
+    "topic": "understanding",
+    "summary": "SSAAN coordinates spectral channel selection and multiscale spatial attention to learn discriminative representations for HSI classification.",
     "citations": 8,
     "citationsUpdated": "2026-12-22",
     "scholarCites": "2955430837199188191",
@@ -462,6 +512,8 @@
   },
   {
     "title": "MCARNet: Mixed Convolution-Attention-Residual Network for Hyperspectral Image Classification of Cholangiocarcinoma",
+    "topic": "understanding",
+    "summary": "MCARNet explores convolution-attention integration within a residual architecture for HSI-based tissue classification in cholangiocarcinoma imaging.",
     "citations": 0,
     "citationsUpdated": "2026-12-13",
     "authors": "Jiaqi Xue, <strong>Wangquan He</strong>, Songxin Ye, Hong Liang, Sen Jia<sup>&dagger;</sup>",
@@ -482,6 +534,7 @@
         "link": "assets/bib/Xue2023MCARNet.txt"
       }
     ],
-    "thumbnail": "assets/publications/placeholder/MCARNet.png"
+    "thumbnail": "assets/publications/placeholder/MCARNet.png",
+    "thumbnailAspectRatio": 1.66336
   }
 ]

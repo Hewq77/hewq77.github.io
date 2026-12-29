@@ -165,12 +165,22 @@ main > section:not(.profile) { margin-bottom: 44px; }
 }
 
 .full-list { display: block; width: fit-content; margin: 16px auto 0; }
-.pub-year-group + .pub-year-group { margin-top: 26px; }
-.pub-year-header { font-size: 15px; color: var(--muted); }
+.pub-list-item { grid-template-columns: 28% minmax(0, 1fr); column-gap: 22px; row-gap: 10px; }
+.pub-summary { margin: 9px 0 0; color: var(--secondary); font-size: 13px; line-height: 1.6; }
+.pub-line-2 a { color: inherit; text-decoration: none; }
+.pub-line-2 a:is(:hover,:focus-visible) { color: var(--link); text-decoration: underline; }
+.publication-toolbar #tagFilter { display: flex; width: fit-content; border-radius: 24px; }
+.publication-toolbar #tagFilter .tag-btn { border-radius: 99px; padding: 8px 10px; font-size: 12px; }
+.publication-toolbar .paper-key { margin-block: 3px; }
 .pub-list-item:not(:has(.pub-thumbnail-box)) { grid-template-columns: minmax(0, 1fr); }
-.pub-content-wrapper { grid-column: 2; grid-row: 1; min-width: 0; }
-.pub-thumbnail-box { grid-column: 1; grid-row: 1; }
-.pub-list-item:not(:has(.pub-thumbnail-box)) .pub-content-wrapper { grid-column: 1 / -1; }
+.pub-content-wrapper { grid-column: 2; grid-row: 1; min-width: 0; align-self: end; }
+.pub-media { grid-column: 1; grid-row: 1; align-self: stretch; min-width: 0; display: grid; grid-template-rows: 1fr auto; gap: 7px; }
+.pub-media .pub-line-4 { grid-row: 2; justify-content: center; column-gap: 12px; }
+.is-book .pub-thumbnail-box { width: 72px; justify-self: center; border-radius: 4px; }
+.is-book .pub-media .pub-line-4 { column-gap: 7px; font-size: 12px; flex-wrap: nowrap; }
+.pub-book-title { color: var(--secondary); font-size: 12px; line-height: 1.5; margin-top: 5px; }
+.pub-thumbnail-box { grid-column: 1; grid-row: 1; align-self: center; max-height: 160px; }
+.pub-list-item:not(:has(.pub-thumbnail-box)) .pub-content-wrapper { grid-column: 1 / -1; grid-row: 1; }
 .pub-title-text { color: var(--ink); font: 600 17px/1.4 var(--site-font); text-decoration: none; }
 a.pub-title-text:hover { text-decoration: underline; }
 .pub-line-2 { color: var(--muted); font-size: 13px; margin: 4px 0; }
@@ -303,6 +313,8 @@ a.pub-link-btn:hover { text-decoration: underline; }
     .back-to-top { right: 12px; bottom: 12px; width: 36px; height: 36px; }
 }
 @media (max-width: 560px) {
+    .publication-toolbar #tagFilter { width: 100%; }
+    .publication-toolbar #tagFilter .tag-btn { padding: 7px 9px; min-height: 36px; }
     main > .service-section:last-child { margin-bottom: 44px; }
     .service-list { gap: 5px 14px; font-size: 13px; }
     .ieee-journals { column-gap: 10px; }
@@ -311,7 +323,12 @@ a.pub-link-btn:hover { text-decoration: underline; }
     main > section:not(.profile) { margin-bottom: 32px; }
     .news-entry, .pub-list-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .pub-content-wrapper { grid-column: 1; grid-row: 2; }
-    .pub-thumbnail-box { aspect-ratio: 2; margin-bottom: 6px; }
+    .pub-media { grid-column: 1; grid-row: 1; }
+    .is-book .pub-media { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 20px; }
+    .is-book .pub-media .pub-line-4 { flex-direction: column; align-items: flex-start; }
+    .pub-media .pub-thumbnail-box { margin-bottom: 0; }
+    .pub-list-item { row-gap: 8px; }
+    .pub-thumbnail-box { max-height: 220px; margin-bottom: 6px; }
     .honor-item { grid-template-columns: 82px minmax(0, 1fr); }
     .top-nav .nav-item { padding-inline: 7px; font-size: 11px; }
     #tagFilter .tag-btn { font-size: 12px; }

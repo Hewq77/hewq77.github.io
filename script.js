@@ -375,36 +375,7 @@ function setupNavHighlight() {
     const backToTop = document.querySelector('.back-to-top');
     const header = document.querySelector('.glass-header');
 
-    const indicator = document.querySelector('.glass-nav-indicator');
     const progress = document.querySelector('.reading-progress');
-    const nav = header?.querySelector('.glass-nav');
-    let hoveredLink = null;
-
-    function moveIndicator() {
-        // Hover previews a destination without changing the current section.
-        const link = hoveredLink || nav.querySelector('a:focus-visible') || nav.querySelector('[aria-current]');
-        if (!link) return;
-        indicator.style.width = link.offsetWidth + 'px';
-        indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
-    }
-
-    for (const link of links) {
-        link.addEventListener('pointerenter', event => {
-            if (event.pointerType !== 'mouse') return;
-            hoveredLink = link;
-            moveIndicator();
-        });
-    }
-    nav?.addEventListener('pointerleave', () => {
-        hoveredLink = null;
-        moveIndicator();
-    });
-    nav?.addEventListener('focusin', event => {
-        if (!event.target.matches(':focus-visible')) return;
-        hoveredLink = null;
-        moveIndicator();
-    });
-    nav?.addEventListener('focusout', moveIndicator);
 
     function update() {
         let current = sections[0];
@@ -425,7 +396,6 @@ function setupNavHighlight() {
                 link.removeAttribute('aria-current');
             }
         });
-        if (nav) moveIndicator();
         if (progress) {
             const max = document.documentElement.scrollHeight - innerHeight;
             progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
@@ -510,15 +480,17 @@ function loadPublications() {
                 const buttons = document.querySelectorAll('[data-publication-filter]');
                 const all = publications.filter(pub => pub.showOnHomepage !== false);
                 const groups = {
-                    selected: all.slice().sort(compareFeaturedPublications).slice(0, 6),
                     all,
-                    'first-author': all.filter(pub => pub.isFirstAuthor)
+                    selected: all.slice().sort((a, b) => a.featuredOrder - b.featuredOrder).slice(0, 6)
                 };
+                publicationTopics.forEach(topic => {
+                    groups[topic.id] = all.filter(pub => pub.topic === topic.id);
+                });
                 const count = document.getElementById('publication-count');
                 count.textContent = all.length;
                 count.parentElement.hidden = false;
                 const render = filter => {
-                    renderFeaturedPublications(featuredContainer, groups[filter]);
+                    renderAllPublications(featuredContainer, groups[filter]);
                     buttons.forEach(button => {
                         button.classList.toggle('active', button.dataset.publicationFilter === filter);
                         button.setAttribute('aria-pressed', String(button.dataset.publicationFilter === filter));
@@ -552,19 +524,11 @@ function loadPublications() {
         });
 }
 
-function renderFeaturedPublications(container, publications) {
-    container.innerHTML = '';
-
-    if (!publications.length) {
-        container.innerHTML = '<p>No featured publications available.</p>';
-        return;
-    }
-
-    const list = document.createElement('ul');
-    list.className = 'pub-list-ul';
-    publications.slice().sort(compareAllPublications).forEach(pub => list.append(createPublicationItem(pub)));
-    container.append(list);
-}
+const publicationTopics = [
+    { id: 'enhancement', title: 'Image Enhancement' },
+    { id: 'understanding', title: 'Image Understanding' },
+    { id: 'robustness', title: 'Robust Learning' }
+];
 
 function renderAllPublicationsPage(container, publications) {
     const filter = getPublicationFilter();
@@ -582,6 +546,9 @@ function renderAllPublicationsPage(container, publications) {
         if (filterIndicator) {
             filterIndicator.textContent = '(Accepted)';
         }
+    } else if (publicationTopics.some(topic => topic.id === filter)) {
+        filtered = filtered.filter(pub => pub.topic === filter);
+        if (filterIndicator) filterIndicator.textContent = '';
     } else if (filterIndicator) {
         filterIndicator.textContent = '';
     }
@@ -598,39 +565,11 @@ function renderAllPublications(container, publications) {
         return;
     }
 
-    const grouped = new Map();
-
-    publications
-        .slice()
-        .sort(compareAllPublications)
-        .forEach(pub => {
-            const yearLabel = getYearLabel(pub);
-            if (!grouped.has(yearLabel)) {
-                grouped.set(yearLabel, []);
-            }
-            grouped.get(yearLabel).push(pub);
-        });
-
-    Array.from(grouped.entries()).forEach(([year, items]) => {
-        const group = document.createElement('div');
-        group.className = 'pub-year-group';
-
-        const header = document.createElement('h3');
-        header.className = 'pub-year-header';
-        header.textContent = year;
-        group.appendChild(header);
-
-        const list = document.createElement('ul');
-        list.className = 'pub-list-ul';
-        items.forEach(pub => {
-            list.appendChild(createPublicationItem(pub));
-        });
-
-        group.appendChild(list);
-        container.appendChild(group);
-    });
+    const list = document.createElement('ul');
+    list.className = 'pub-list-ul';
+    publications.slice().sort(compareAllPublications).forEach(pub => list.appendChild(createPublicationItem(pub)));
+    container.appendChild(list);
 }
-
 // CCF 7th edition (2026). The directory abbreviates IEEE TGRS as TGARS.
 const ccfRanks = new Map([
     ['IEEE Transactions on Geoscience and Remote Sensing', 'B'],
@@ -683,9 +622,46 @@ function createBibtexButton(url) {
     return button;
 }
 
+const authorScholarProfiles = new Map([
+    ['Xiyou Fu', 'DFgGGCQAAAAJ'],
+    ['Nanying Li', 'NwzUe2YAAAAJ'],
+    ['Qi Ren', '9VlzqOQAAAAJ'],
+    ['Bing Tu', 'iMuSewsAAAAJ'],
+    ['Shuguo Jiang', 'B1YTGUgAAAAJ'],
+    ['Siyuan Chen', 'LcJGGcMAAAAJ'],
+    ['Meng Xu', 'Hw1TFzQAAAAJ'],
+    ['Ziqian Mo', 'cuiFGOAAAAAJ'],
+    ['Jiasong Zhu', 'a9ZUqSYAAAAJ'],
+    ['Sen Jia', 'UxbDMKoAAAAJ'],
+    ['Antonio Plaza', 'F1UAj8oAAAAJ']
+]);
+
+function linkScholarAuthors(container) {
+    const names = new RegExp('(' + Array.from(authorScholarProfiles.keys()).join('|') + ')', 'g');
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+        const parts = node.textContent.split(names);
+        if (parts.length === 1) return;
+        node.replaceWith(...parts.map(text => {
+            const id = authorScholarProfiles.get(text);
+            if (!id) return document.createTextNode(text);
+            const link = document.createElement('a');
+            link.href = 'https://scholar.google.com/citations?user=' + id;
+            link.textContent = text;
+            link.title = text + ' on Google Scholar';
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            return link;
+        }));
+    });
+}
+
 function createPublicationItem(pub) {
     const item = document.createElement('li');
     item.className = 'pub-list-item with-thumbnail-expanded';
+    if (pub.type === 'book') item.classList.add('is-book');
 
     const content = document.createElement('div');
     content.className = 'pub-content-wrapper';
@@ -708,7 +684,15 @@ function createPublicationItem(pub) {
     const line2 = document.createElement('div');
     line2.className = 'pub-line-2';
     line2.innerHTML = pub.authors || '';
+    linkScholarAuthors(line2);
     content.appendChild(line2);
+
+    if (pub.type === 'book') {
+        const bookTitle = document.createElement('p');
+        bookTitle.className = 'pub-book-title';
+        bookTitle.textContent = pub.venue;
+        content.appendChild(bookTitle);
+    }
 
     const line3 = document.createElement('div');
     line3.className = 'pub-line-3';
@@ -717,7 +701,7 @@ function createPublicationItem(pub) {
     venue.className = 'pub-venue';
     venue.title = getVenueFullName(pub.venue);
     const year = pub.venueYear || pub.year;
-    venue.append(getVenueShortName(pub.venue));
+    venue.append(pub.venueShortName || getVenueShortName(pub.venue));
     if (year) {
         const yearTag = document.createElement('span');
         yearTag.className = 'pub-venue-year';
@@ -761,6 +745,15 @@ function createPublicationItem(pub) {
     if (badges.childElementCount) line3.appendChild(badges);
     content.appendChild(line3);
 
+    if (pub.summary) {
+        const summary = document.createElement('p');
+        summary.className = 'pub-summary';
+        summary.textContent = pub.summary;
+        content.appendChild(summary);
+    }
+
+    const media = document.createElement('div');
+    media.className = 'pub-media';
     if (pub.tags && Array.isArray(pub.tags)) {
         const line4 = document.createElement('div');
         line4.className = 'pub-line-4';
@@ -793,7 +786,7 @@ function createPublicationItem(pub) {
         });
 
         if (line4.children.length > 0) {
-            content.appendChild(line4);
+            (pub.thumbnail ? media : content).appendChild(line4);
         }
     }
 
@@ -803,6 +796,7 @@ function createPublicationItem(pub) {
         const thumbBox = document.createElement('button');
         thumbBox.type = 'button';
         thumbBox.className = 'pub-thumbnail-box zoom-figure';
+        if (pub.thumbnailAspectRatio) thumbBox.style.aspectRatio = pub.thumbnailAspectRatio;
         thumbBox.setAttribute('aria-label', 'Enlarge figure: ' + pub.title);
         thumbBox.setAttribute('aria-haspopup', 'dialog');
         const zoom = document.createElement('span');
@@ -828,11 +822,14 @@ function createPublicationItem(pub) {
         thumbImg.alt = `${pub.title || 'Publication'} preview`;
         thumbImg.loading = 'lazy';
         thumbImg.onerror = function() {
-            thumbBox.remove();
+            const links = media.querySelector('.pub-line-4');
+            if (links) content.appendChild(links);
+            media.remove();
         };
 
         thumbBox.appendChild(thumbImg);
-        item.appendChild(thumbBox);
+        media.prepend(thumbBox);
+        item.appendChild(media);
     }
 
     return item;
@@ -939,15 +936,6 @@ function renderHonorsItems(honorsData, container) {
     });
 }
 
-function compareFeaturedPublications(a, b) {
-    const orderA = a.featuredOrder ?? Number.MAX_SAFE_INTEGER;
-    const orderB = b.featuredOrder ?? Number.MAX_SAFE_INTEGER;
-    if (orderA !== orderB) {
-        return orderA - orderB;
-    }
-    return compareAllPublications(a, b);
-}
-
 function compareAllPublications(a, b) {
     const yearA = getComparableYear(a);
     const yearB = getComparableYear(b);
@@ -978,14 +966,6 @@ function getComparableYear(pub) {
     return String(pub.type || '').toLowerCase() === 'accepted' ? 0 : 9999;
 }
 
-function getYearLabel(pub) {
-    const parsedYear = parseInt(pub.year, 10);
-    if (!Number.isNaN(parsedYear)) {
-        return String(parsedYear);
-    }
-    return 'Preprints / Under Review';
-}
-
 function getPublicationFilter() {
     const params = new URLSearchParams(window.location.search);
     return params.get('filter') || 'all';
@@ -993,25 +973,12 @@ function getPublicationFilter() {
 
 function updateFilterButtons(filter) {
     document.querySelectorAll('.filter-link').forEach(link => {
-        link.classList.remove('active');
+        const value = new URL(link.href).searchParams.get('filter') || 'all';
+        const active = value === filter;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
     });
-
-    if (filter === 'first-author') {
-        const element = document.getElementById('filter-first');
-        if (element) {
-            element.classList.add('active');
-        }
-    } else if (filter === 'accepted') {
-        const element = document.getElementById('filter-accepted');
-        if (element) {
-            element.classList.add('active');
-        }
-    } else {
-        const element = document.getElementById('filter-all');
-        if (element) {
-            element.classList.add('active');
-        }
-    }
 }
 
 function getHighlightBadge(highlightText) {
