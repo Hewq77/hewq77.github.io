@@ -26,6 +26,9 @@ section[id], #publications { scroll-margin-top: 105px; }
 #about { scroll-margin-top: 160px; }
 .page-shell { width: min(100% - 2 * var(--edge, 32px), 800px); margin-inline: auto; }
 main.page-shell { padding-top: clamp(94px, 11vh, 112px); }
+@media (min-width: 701px) and (max-width: 989px) {
+    #spectral-landscape ~ main.page-shell { --edge: 6%; }
+}
 main > section:not(.profile) { margin-bottom: 44px; }
 .skip-link { position: fixed; top: -60px; left: 20px; z-index: 100; padding: 8px 16px; background: var(--page); border: 1px solid var(--accent); }
 .skip-link:focus { top: 8px; }

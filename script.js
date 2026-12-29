@@ -96,105 +96,20 @@ function initThemeToggle() {
 }
 
 // ==================== Google Scholar Citations ====================
-function loadScholarStats() {
-    const badgeEl = document.getElementById('scholar-badge-citations');
-    const citationsEl = badgeEl ? badgeEl.querySelector('.scholar-badge-value') : null;
+async function loadScholarStats() {
+    const badge = document.getElementById('scholar-badge-citations');
+    if (!badge) return;
 
-    if (!badgeEl || !citationsEl) return;
+    try {
+        const stats = await fetch(getDataPath('scholar-stats.json')).then(handleJsonResponse);
+        if (stats.scholarId !== badge.dataset.scholarId || !Number.isSafeInteger(stats.citations) ||
+            stats.citations < 0 || !(Date.parse(stats.updated) >= Date.parse(badge.dataset.fallbackUpdated))) return;
 
-    const scholarId = badgeEl.dataset.scholarId || 'tMZ30p8AAAAJ';
-    const fallbackCitations = parseCitationNumber(badgeEl.dataset.fallbackCitations || citationsEl.textContent);
-    const fallbackUpdated = badgeEl.dataset.fallbackUpdated || '';
-    let hasDisplayedValue = renderScholarCitations(citationsEl, fallbackCitations, {
-        updated: fallbackUpdated,
-        source: 'Cached Google Scholar'
-    });
-
-    const storedStats = getStoredScholarStats(scholarId);
-    if (storedStats && Date.parse(storedStats.updated) > Date.parse(fallbackUpdated)) {
-        hasDisplayedValue = renderScholarCitations(citationsEl, storedStats, {
-            updated: storedStats.updated,
-            source: storedStats.source || 'Cached Google Scholar'
-        }) || hasDisplayedValue;
+        badge.querySelector('.scholar-badge-value').textContent = stats.citations.toLocaleString();
+        badge.closest('.scholar-badge-link').title = 'Google Scholar, updated ' + stats.updated.slice(0, 10);
+    } catch (error) {
+        console.warn('Using the citation count in the page:', error);
     }
-
-    if (!hasDisplayedValue) {
-        citationsEl.classList.add('loading');
-    }
-    badgeEl.setAttribute('aria-busy', 'true');
-
-    fetchLocalScholarStats()
-        .then(stats => {
-            if (stats && stats.scholarId === scholarId &&
-                !(storedStats && Date.parse(storedStats.updated) > Date.parse(stats.updated))) {
-                hasDisplayedValue = renderScholarCitations(citationsEl, stats, {
-                    updated: stats.updated,
-                    source: stats.source || 'Cached Google Scholar'
-                }) || hasDisplayedValue;
-                storeScholarStats(scholarId, stats);
-            }
-        })
-        .catch(error => {
-            console.warn('Scholar cache load failed:', error);
-        })
-        .finally(() => {
-            fetchLiveGoogleScholarCitations(scholarId)
-                .then(citations => {
-                    const stats = {
-                        scholarId,
-                        citations,
-                        updated: new Date().toISOString(),
-                        source: 'Google Scholar'
-                    };
-
-                    hasDisplayedValue = renderScholarCitations(citationsEl, stats, {
-                        animate: true,
-                        updated: stats.updated,
-                        source: stats.source
-                    }) || hasDisplayedValue;
-                    storeScholarStats(scholarId, stats);
-                })
-                .catch(error => {
-                    console.warn('Scholar live refresh failed:', error);
-                })
-                .finally(() => {
-                    badgeEl.removeAttribute('aria-busy');
-                    citationsEl.classList.remove('loading');
-                    if (!hasDisplayedValue && !hasRenderedScholarValue(citationsEl)) {
-                        showScholarError(citationsEl);
-                    }
-                });
-        });
-}
-
-function fetchLocalScholarStats() {
-    return fetch(getDataPath('scholar-stats.json'), { cache: 'no-store' })
-        .then(handleJsonResponse)
-        .then(normalizeScholarStats);
-}
-
-function fetchLiveGoogleScholarCitations(scholarId) {
-    const scholarUrl = 'https://scholar.google.com/citations?user=' + scholarId + '&hl=en';
-    const proxies = [
-        'https://api.allorigins.win/raw?url=' + encodeURIComponent(scholarUrl),
-        'https://corsproxy.io/?' + encodeURIComponent(scholarUrl),
-        'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(scholarUrl)
-    ];
-
-    return fetchWithFallback(proxies)
-        .then(html => {
-            const citations = parseScholarCitations(html);
-            if (citations === null) {
-                throw new Error('Could not parse Google Scholar citations');
-            }
-            return citations;
-        });
-}
-
-function fetchWithFallback(urls) {
-    return urls.reduce((promise, url) => {
-        return promise.catch(() => fetchTextWithTimeout(url, 8000));
-    }, Promise.reject());
 }
 
 function fetchTextWithTimeout(url, timeoutMs) {
@@ -209,162 +124,6 @@ function fetchTextWithTimeout(url, timeoutMs) {
         .finally(() => {
             clearTimeout(timeout);
         });
-}
-
-function normalizeScholarStats(data) {
-    if (!data) return null;
-
-    const citations = parseCitationNumber(data.citations ?? data.citationCount ?? data.totalCitations);
-    if (citations === null) return null;
-
-    return {
-        scholarId: data.scholarId || 'tMZ30p8AAAAJ',
-        citations,
-        updated: data.updated || data.lastUpdated || '',
-        source: data.source || 'Cached Google Scholar'
-    };
-}
-
-function parseCitationNumber(value) {
-    const match = String(value ?? '').replace(/,/g, '').match(/\d+/);
-    if (!match) return null;
-
-    const parsed = parseInt(match[0], 10);
-    return Number.isFinite(parsed) ? parsed : null;
-}
-
-function renderScholarCitations(el, statsOrNumber, options = {}) {
-    if (!el) return false;
-
-    const stats = typeof statsOrNumber === 'object'
-        ? normalizeScholarStats(statsOrNumber)
-        : normalizeScholarStats({ citations: statsOrNumber });
-
-    if (!stats) return false;
-
-    el.classList.remove('loading');
-    if (options.animate) {
-        animateCount(el, stats.citations);
-    } else {
-        el.textContent = stats.citations.toLocaleString();
-    }
-
-    updateScholarTitle(el, {
-        updated: options.updated || stats.updated,
-        source: options.source || stats.source
-    });
-
-    return true;
-}
-
-function updateScholarTitle(el, stats = {}) {
-    const link = el.closest('.scholar-badge-link');
-    if (!link) return;
-
-    const parts = [stats.source || 'Google Scholar citations'];
-    if (stats.updated) {
-        parts.push('updated ' + formatScholarDate(stats.updated));
-    }
-    link.title = parts.join(', ');
-}
-
-function formatScholarDate(value) {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) {
-        return value;
-    }
-    return date.getFullYear() + '-' +
-        String(date.getMonth() + 1).padStart(2, '0') + '-' +
-        String(date.getDate()).padStart(2, '0');
-}
-
-function hasRenderedScholarValue(el) {
-    return parseCitationNumber(el ? el.textContent : '') !== null;
-}
-
-function getStoredScholarStats(scholarId) {
-    try {
-        return normalizeScholarStats(JSON.parse(localStorage.getItem(getScholarStorageKey(scholarId))));
-    } catch (e) {
-        return null;
-    }
-}
-
-function storeScholarStats(scholarId, stats) {
-    try {
-        localStorage.setItem(getScholarStorageKey(scholarId), JSON.stringify(stats));
-    } catch (e) {
-        // Local storage may be unavailable in private browsing or strict environments.
-    }
-}
-
-function getScholarStorageKey(scholarId) {
-    return 'scholarStats:' + scholarId;
-}
-
-function parseScholarCitations(html) {
-    try {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, 'text/html');
-
-        // Method 1: table cells
-        const cells = doc.querySelectorAll('#gsc_rsb_st td.gsc_rsb_std');
-        if (cells.length >= 1) {
-            const val = parseInt(cells[0].textContent.replace(/\D/g, ''), 10);
-            if (!isNaN(val)) return val;
-        }
-
-        // Method 2: all .gsc_rsb_std cells
-        const allCells = doc.querySelectorAll('.gsc_rsb_std');
-        if (allCells.length >= 1) {
-            const val = parseInt(allCells[0].textContent.replace(/\D/g, ''), 10);
-            if (!isNaN(val)) return val;
-        }
-
-        // Method 3: regex fallback on raw HTML
-        const match = html.match(/Citations<\/a>\s*<\/td>\s*<td[^>]*class="[^"]*gsc_rsb_std[^"]*"[^>]*>(\d[\d,]*)/i);
-        if (match) {
-            return parseInt(match[1].replace(/,/g, ''), 10);
-        }
-
-        // Method 4: broader regex
-        const match2 = html.match(/gsc_rsb_std[^>]*>\s*(\d[\d,]*)\s*<\/td>/i);
-        if (match2) {
-            return parseInt(match2[1].replace(/,/g, ''), 10);
-        }
-    } catch (e) {
-        console.warn('Scholar parse error:', e);
-    }
-    return null;
-}
-
-function animateCount(el, target) {
-    if (!el) return;
-    el.classList.remove('loading');
-
-    const duration = 800;
-    const start = 0;
-    const startTime = performance.now();
-
-    function update(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(start + (target - start) * eased).toLocaleString();
-
-        if (progress < 1) {
-            requestAnimationFrame(update);
-        }
-    }
-
-    requestAnimationFrame(update);
-}
-
-function showScholarError(citationsEl) {
-    if (citationsEl) {
-        citationsEl.classList.remove('loading');
-        citationsEl.textContent = '-';
-    }
 }
 
 function setupNavHighlight() {

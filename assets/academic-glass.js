@@ -27,7 +27,9 @@
 // Layered spectral traces form two ridgelines in the page margins.
 (() => {
   const canvas = document.getElementById('spectral-landscape');
+  if (!canvas) return;
   const pen = canvas.getContext('2d');
+  if (!pen) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let frame, lastDraw = 0, visible = false;
 
@@ -42,7 +44,7 @@
     accent.addColorStop(.55, '#c38b55');
     accent.addColorStop(1, '#c38b5500');
     const peak = x => Math.exp(-x * x);
-    const bands = mobile ? 14 : 28;
+    const bands = mobile || width < 110 ? 14 : 28;
     for (let i = 0; i < bands; i++) {
       const t = i / (bands - 1);
       const highlight = i === Math.round(bands * .43);
@@ -50,7 +52,7 @@
       const a = (right ? .42 : .24) + .043 * swell;
       const b = a + .31 + .032 * Math.cos(phase - t);
       pen.beginPath();
-      for (let x = 0; x <= width; x += mobile ? 1 : 2) {
+      for (let x = 0; x <= width; x += width < 160 ? 1 : 2) {
         const u = x / width;
         const y = .56 * t + .13 * Math.sin(u * 8 - t * 3 + .44 * swell)
           - (.47 + .046 * swell) * peak((u - a - .18 * t) * 6)
@@ -71,10 +73,12 @@
     const ratio = Math.min(2, devicePixelRatio || 1);
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
-    const mobile = w <= 700;
-    const width = mobile ? (w - Math.min(208, Math.max(176, w * .49))) / 2 : Math.min(540, (w - 800) / 2);
+    if (!w || !h) return;
+    const mobile = matchMedia('(max-width: 700px)').matches;
+    const content = document.querySelector(mobile ? '.portrait-frame img' : 'main.page-shell');
+    const width = Math.min(540, content.getBoundingClientRect().left);
     const height = Math.min(width * .76, h * .22);
-    if (width < 95 && !mobile) return;
+    lastDraw = 0;
     const animate = visible && !document.hidden && !reduced.matches;
     function draw(now) {
       if (animate) frame = requestAnimationFrame(draw);
