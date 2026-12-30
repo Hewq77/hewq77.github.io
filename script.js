@@ -240,7 +240,7 @@ function loadPublications() {
                 const all = publications.filter(pub => pub.showOnHomepage !== false);
                 const groups = {
                     all,
-                    selected: all.slice().sort((a, b) => a.featuredOrder - b.featuredOrder).slice(0, 6)
+                    selected: all.slice().sort((a, b) => a.featuredOrder - b.featuredOrder).slice(0, 7)
                 };
                 publicationTopics.forEach(topic => {
                     groups[topic.id] = all.filter(pub => pub.topic === topic.id);
@@ -487,13 +487,14 @@ function createPublicationItem(pub) {
         badge.textContent = 'CCF ' + rank;
         badges.appendChild(badge);
     }
-    if (Number.isInteger(pub.citations)) {
+    if (Number.isInteger(pub.citations) || pub.citations === null) {
         const citation = document.createElement(pub.scholarCites ? 'a' : 'span');
         citation.className = 'pub-citations';
         const count = document.createElement('strong');
-        count.textContent = pub.citations;
+        count.textContent = pub.citations ?? '\u2014';
         citation.append('Cited by ', count);
-        citation.title = pub.citationsUpdated ? 'Google Scholar, ' + pub.citationsUpdated : 'Google Scholar';
+        citation.title = pub.citations === null ? 'Citation count not yet available'
+            : pub.citationsUpdated ? 'Google Scholar, ' + pub.citationsUpdated : 'Google Scholar';
         if (pub.scholarCites) {
             citation.href = 'https://scholar.google.com/scholar?cites=' + pub.scholarCites;
             citation.target = '_blank';
@@ -518,9 +519,9 @@ function createPublicationItem(pub) {
         line4.className = 'pub-line-4';
 
         pub.tags.forEach(tag => {
-            const label = tag.text || 'Link';
+            const label = tag.text === 'Bibtex' ? 'BibTeX' : tag.text || 'Link';
             const usableLink = hasUsableLink(tag.link);
-            if (label === 'Bibtex' && usableLink) {
+            if (label === 'BibTeX' && usableLink) {
                 line4.appendChild(createBibtexButton(normalizeAssetPath(tag.link)));
                 return;
             }
@@ -528,7 +529,7 @@ function createPublicationItem(pub) {
             const button = document.createElement(usableLink ? 'a' : 'span');
             button.className = 'pub-link-btn';
             const icon = document.createElement('i');
-            icon.className = label === 'Code' ? 'fab fa-github' : 'fas fa-file-lines';
+            icon.className = label === 'Code' ? 'fab fa-github' : label === 'BibTeX' ? 'fas fa-copy' : 'fas fa-file-lines';
             icon.setAttribute('aria-hidden', 'true');
             button.append(icon, document.createTextNode(label));
 
@@ -538,7 +539,7 @@ function createPublicationItem(pub) {
                 button.rel = 'noopener noreferrer';
             } else {
                 button.classList.add('is-placeholder');
-                button.title = 'Replace "#" with a real link in data/publications.json';
+                button.title = label + ' not yet available';
             }
 
             line4.appendChild(button);

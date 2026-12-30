@@ -1,5 +1,33 @@
 [
   {
+    "title": "Prior-Routed Implicit Mixture of Experts for Hyperspectral Image Fusion",
+    "topic": "enhancement",
+    "summary": "PIMoE leverages complementary spatial and spectral priors to guide implicit expert routing for region-adaptive HSI-MSI fusion in heterogeneous scenes.",
+    "citations": null,
+    "authors": "<strong>Wangquan He</strong>, Qi Ren, Abuduwaili Ruze, Nan Xiao, Meng Xu, Sen Jia<sup>&dagger;</sup>",
+    "type": "accepted",
+    "isFirstAuthor": true,
+    "showOnHomepage": true,
+    "featuredOrder": 0,
+    "venue": "IEEE Transactions on Multimedia",
+    "venueShortName": "IEEE TMM",
+    "venueYear": "2026",
+    "venueNote": "(SCI Q1 TOP, IF=9.9)",
+    "year": "2026",
+    "tags": [
+      {
+        "text": "Paper",
+        "link": "#"
+      },
+      {
+        "text": "Bibtex",
+        "link": "#"
+      }
+    ],
+    "thumbnail": "assets/publications/placeholder/PIMoE.png",
+    "thumbnailAspectRatio": 2.46154
+  },
+  {
     "title": "Adaptive Expert Learning for Hyperspectral and Multispectral Image Fusion",
     "topic": "enhancement",
     "summary": "AELF enables scene-adaptive HSI-MSI fusion by coordinating region-dependent modality contributions and specialized experts to preserve spectral fidelity and spatial detail.",

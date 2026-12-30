@@ -32,6 +32,14 @@
   if (!pen) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let frame, lastDraw = 0, visible = false;
+  const toggle = document.getElementById('spectrum-toggle');
+  let optedIn = false;
+  try { optedIn = localStorage.getItem('spectrumMotion') === 'on'; } catch {}
+  toggle?.addEventListener('click', () => {
+    optedIn = !optedIn;
+    try { localStorage.setItem('spectrumMotion', optedIn ? 'on' : 'off'); } catch {}
+    refresh();
+  });
 
   function ridge(width, height, right, phase, mobile) {
     const gradient = pen.createLinearGradient(0, 0, width, 0);
@@ -79,7 +87,13 @@
     const width = Math.min(540, content.getBoundingClientRect().left);
     const height = Math.min(width * .76, h * .22);
     lastDraw = 0;
-    const animate = visible && !document.hidden && !reduced.matches;
+    if (toggle) {
+      toggle.hidden = !reduced.matches;
+      toggle.title = optedIn ? 'Pause spectral animation' : 'Play spectral animation';
+      toggle.setAttribute('aria-label', toggle.title);
+      toggle.firstElementChild.className = optedIn ? 'fas fa-pause' : 'fas fa-play';
+    }
+    const animate = visible && !document.hidden && (!reduced.matches || optedIn);
     function draw(now) {
       if (animate) frame = requestAnimationFrame(draw);
       if (now && now - lastDraw < 1000 / 30 - 1) return;
